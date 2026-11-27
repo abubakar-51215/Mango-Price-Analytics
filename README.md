@@ -15,7 +15,6 @@
 > **Live interactive dashboards — both live, pick either:**
 > - **Current dashboard:** 🚀 [https://mangomandi.vercel.app](https://mangomandi.vercel.app) (static HTML dashboard, no install needed).
 > - **Terminal preview:** 🚀 [https://mangomandi.vercel.app/Mango_Mandi_Dashboard-Terminal.html](https://mangomandi.vercel.app/Mango_Mandi_Dashboard-Terminal.html) (dark terminal design — price ticker, watchlist, mandi table; same data and charts).
-> The 2-page academic report is in [`report/CS323L_Project_Group_233534.pdf`](report/CS323L_Project_Group_233534.pdf).
 
 ![Dashboard preview](screenshots/14_dashboard_preview.png)
 
