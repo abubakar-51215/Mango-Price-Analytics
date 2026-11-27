@@ -12,7 +12,9 @@
 [![Hadoop](https://img.shields.io/badge/Hadoop%20HDFS-3.4.2-yellow?logo=apachehadoop)](https://hadoop.apache.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> **Live interactive dashboard:** 🚀 [https://mangomandi.vercel.app](https://mangomandi.vercel.app) (static HTML dashboard, no install needed).
+> **Live interactive dashboards — both live, pick either:**
+> - **Current dashboard:** 🚀 [https://mangomandi.vercel.app](https://mangomandi.vercel.app) (static HTML dashboard, no install needed).
+> - **Terminal preview:** 🚀 [https://mangomandi.vercel.app/Mango_Mandi_Dashboard-Terminal.html](https://mangomandi.vercel.app/Mango_Mandi_Dashboard-Terminal.html) (dark terminal design — price ticker, watchlist, mandi table; same data and charts).
 > The 2-page academic report is in [`report/CS323L_Project_Group_233534.pdf`](report/CS323L_Project_Group_233534.pdf).
 
 ![Dashboard preview](screenshots/14_dashboard_preview.png)
@@ -87,6 +89,7 @@ MangoMandi/
 ├── dashboard/
 │   ├── app.py                       # Streamlit dashboard (Midnight-Violet / Pearl-Light)
 │   ├── Mango_Mandi_Dashboard-Updated.html   # ⭐ Best merged standalone dashboard (10 charts)
+│   ├── Mango_Mandi_Dashboard-Terminal.html  # 🖥️ Terminal preview — dark design, ticker + watchlist + mandi table (same data, 10 charts)
 │   ├── interactive_dashboard.html   # Earlier standalone HTML dashboard
 │   ├── 13_dashboard.png             # 6-panel executive showcase
 │   ├── report_chart1_trends_markets.png
