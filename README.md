@@ -12,7 +12,7 @@
 [![Hadoop](https://img.shields.io/badge/Hadoop%20HDFS-3.4.2-yellow?logo=apachehadoop)](https://hadoop.apache.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> **Live interactive dashboard:** 🚀 **coming soon — deploying to Vercel** (static HTML dashboard, no install needed).
+> **Live interactive dashboard:** 🚀 [https://mangomandi.vercel.app](https://mangomandi.vercel.app) (static HTML dashboard, no install needed).
 > The 2-page academic report is in [`report/CS323L_Project_Group_233534.pdf`](report/CS323L_Project_Group_233534.pdf).
 
 ![Dashboard preview](screenshots/14_dashboard_preview.png)
