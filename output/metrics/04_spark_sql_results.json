@@ -1,0 +1,966 @@
+{
+  "q1_market_variety_extremes": [
+    {
+      "mango_variety": "Anwar Ratol",
+      "market": "Sraialamgir",
+      "district": "Sarai Alamgir",
+      "observations": 104,
+      "avg_fqp_per_kg": 320.6,
+      "min_observed_per_kg": 290.0,
+      "max_observed_per_kg": 344.0,
+      "price_tier": "TOP_HIGHEST"
+    },
+    {
+      "mango_variety": "Anwar Ratol",
+      "market": "Hasanabdal",
+      "district": "Hasan Abdal",
+      "observations": 59,
+      "avg_fqp_per_kg": 270.6,
+      "min_observed_per_kg": 118.0,
+      "max_observed_per_kg": 346.0,
+      "price_tier": "TOP_HIGHEST"
+    },
+    {
+      "mango_variety": "Anwar Ratol",
+      "market": "Kamalia",
+      "district": "Kamalia",
+      "observations": 22,
+      "avg_fqp_per_kg": 100.86,
+      "min_observed_per_kg": 80.0,
+      "max_observed_per_kg": 126.0,
+      "price_tier": "TOP_LOWEST"
+    },
+    {
+      "mango_variety": "Anwar Ratol",
+      "market": "Fatehpur",
+      "district": "Fatehpur",
+      "observations": 16,
+      "avg_fqp_per_kg": 75.88,
+      "min_observed_per_kg": 59.0,
+      "max_observed_per_kg": 114.0,
+      "price_tier": "TOP_LOWEST"
+    },
+    {
+      "mango_variety": "Chaunsa",
+      "market": "Farooqabad",
+      "district": "Farooqabad",
+      "observations": 52,
+      "avg_fqp_per_kg": 264.66,
+      "min_observed_per_kg": 160.0,
+      "max_observed_per_kg": 355.0,
+      "price_tier": "TOP_HIGHEST"
+    },
+    {
+      "mango_variety": "Chaunsa",
+      "market": "Hasanabdal",
+      "district": "Hasan Abdal",
+      "observations": 113,
+      "avg_fqp_per_kg": 232.38,
+      "min_observed_per_kg": 90.0,
+      "max_observed_per_kg": 341.0,
+      "price_tier": "TOP_HIGHEST"
+    },
+    {
+      "mango_variety": "Chaunsa",
+      "market": "HasalPur",
+      "district": "Hasilpur",
+      "observations": 37,
+      "avg_fqp_per_kg": 109.99,
+      "min_observed_per_kg": 45.0,
+      "max_observed_per_kg": 192.0,
+      "price_tier": "TOP_LOWEST"
+    },
+    {
+      "mango_variety": "Chaunsa",
+      "market": "AhmadPurEast",
+      "district": "Ahmadpur East",
+      "observations": 136,
+      "avg_fqp_per_kg": 107.35,
+      "min_observed_per_kg": 45.0,
+      "max_observed_per_kg": 170.0,
+      "price_tier": "TOP_LOWEST"
+    },
+    {
+      "mango_variety": "Dusehri",
+      "market": "Farooqabad",
+      "district": "Farooqabad",
+      "observations": 42,
+      "avg_fqp_per_kg": 200.54,
+      "min_observed_per_kg": 130.0,
+      "max_observed_per_kg": 265.0,
+      "price_tier": "TOP_HIGHEST"
+    },
+    {
+      "mango_variety": "Dusehri",
+      "market": "Chunian",
+      "district": "Chunian",
+      "observations": 172,
+      "avg_fqp_per_kg": 173.08,
+      "min_observed_per_kg": 95.0,
+      "max_observed_per_kg": 252.0,
+      "price_tier": "TOP_HIGHEST"
+    },
+    {
+      "mango_variety": "Dusehri",
+      "market": "Fatehpur",
+      "district": "Fatehpur",
+      "observations": 26,
+      "avg_fqp_per_kg": 90.0,
+      "min_observed_per_kg": 55.0,
+      "max_observed_per_kg": 140.0,
+      "price_tier": "TOP_LOWEST"
+    },
+    {
+      "mango_variety": "Dusehri",
+      "market": "Piplan",
+      "district": "Piplan",
+      "observations": 105,
+      "avg_fqp_per_kg": 69.13,
+      "min_observed_per_kg": 36.0,
+      "max_observed_per_kg": 108.0,
+      "price_tier": "TOP_LOWEST"
+    },
+    {
+      "mango_variety": "Malda",
+      "market": "Sraialamgir",
+      "district": "Sarai Alamgir",
+      "observations": 68,
+      "avg_fqp_per_kg": 174.85,
+      "min_observed_per_kg": 142.0,
+      "max_observed_per_kg": 205.0,
+      "price_tier": "TOP_HIGHEST"
+    },
+    {
+      "mango_variety": "Malda",
+      "market": "Hazro",
+      "district": "Hazro",
+      "observations": 114,
+      "avg_fqp_per_kg": 136.29,
+      "min_observed_per_kg": 98.0,
+      "max_observed_per_kg": 186.0,
+      "price_tier": "TOP_HIGHEST"
+    },
+    {
+      "mango_variety": "Malda",
+      "market": "Qadirpurrawan",
+      "district": "Qadirpur Rawan",
+      "observations": 19,
+      "avg_fqp_per_kg": 61.63,
+      "min_observed_per_kg": 40.0,
+      "max_observed_per_kg": 104.0,
+      "price_tier": "TOP_LOWEST"
+    },
+    {
+      "mango_variety": "Malda",
+      "market": "HujraShahmuqeem",
+      "district": "Hujra Shah Muqeem",
+      "observations": 28,
+      "avg_fqp_per_kg": 49.64,
+      "min_observed_per_kg": 36.0,
+      "max_observed_per_kg": 68.0,
+      "price_tier": "TOP_LOWEST"
+    },
+    {
+      "mango_variety": "Mango Desi",
+      "market": "Chakwal",
+      "district": "Chakwal",
+      "observations": 16,
+      "avg_fqp_per_kg": 119.91,
+      "min_observed_per_kg": 90.0,
+      "max_observed_per_kg": 170.0,
+      "price_tier": "TOP_HIGHEST"
+    },
+    {
+      "mango_variety": "Mango Desi",
+      "market": "Sraialamgir",
+      "district": "Sarai Alamgir",
+      "observations": 115,
+      "avg_fqp_per_kg": 112.5,
+      "min_observed_per_kg": 78.0,
+      "max_observed_per_kg": 142.0,
+      "price_tier": "TOP_HIGHEST"
+    },
+    {
+      "mango_variety": "Mango Desi",
+      "market": "MandiBahaudin",
+      "district": "Mandi Bahauddin",
+      "observations": 27,
+      "avg_fqp_per_kg": 47.78,
+      "min_observed_per_kg": 16.0,
+      "max_observed_per_kg": 105.0,
+      "price_tier": "TOP_LOWEST"
+    },
+    {
+      "mango_variety": "Mango Desi",
+      "market": "Muridke",
+      "district": "Muridke",
+      "observations": 31,
+      "avg_fqp_per_kg": 39.58,
+      "min_observed_per_kg": 36.0,
+      "max_observed_per_kg": 52.0,
+      "price_tier": "TOP_LOWEST"
+    },
+    {
+      "mango_variety": "Saharni",
+      "market": "LalaMusa",
+      "district": "Lala Musa",
+      "observations": 53,
+      "avg_fqp_per_kg": 156.13,
+      "min_observed_per_kg": 130.0,
+      "max_observed_per_kg": 200.0,
+      "price_tier": "TOP_HIGHEST"
+    },
+    {
+      "mango_variety": "Saharni",
+      "market": "Sraialamgir",
+      "district": "Sarai Alamgir",
+      "observations": 57,
+      "avg_fqp_per_kg": 155.54,
+      "min_observed_per_kg": 125.0,
+      "max_observed_per_kg": 189.0,
+      "price_tier": "TOP_HIGHEST"
+    },
+    {
+      "mango_variety": "Saharni",
+      "market": "HujraShahmuqeem",
+      "district": "Hujra Shah Muqeem",
+      "observations": 146,
+      "avg_fqp_per_kg": 87.56,
+      "min_observed_per_kg": 32.0,
+      "max_observed_per_kg": 212.0,
+      "price_tier": "TOP_LOWEST"
+    },
+    {
+      "mango_variety": "Saharni",
+      "market": "PakPattan",
+      "district": "Pakpattan",
+      "observations": 52,
+      "avg_fqp_per_kg": 84.74,
+      "min_observed_per_kg": 43.48,
+      "max_observed_per_kg": 157.0,
+      "price_tier": "TOP_LOWEST"
+    },
+    {
+      "mango_variety": "Sindhri",
+      "market": "Farooqabad",
+      "district": "Farooqabad",
+      "observations": 28,
+      "avg_fqp_per_kg": 238.93,
+      "min_observed_per_kg": 145.0,
+      "max_observed_per_kg": 290.0,
+      "price_tier": "TOP_HIGHEST"
+    },
+    {
+      "mango_variety": "Sindhri",
+      "market": "Hazro",
+      "district": "Hazro",
+      "observations": 221,
+      "avg_fqp_per_kg": 211.9,
+      "min_observed_per_kg": 147.0,
+      "max_observed_per_kg": 391.0,
+      "price_tier": "TOP_HIGHEST"
+    },
+    {
+      "mango_variety": "Sindhri",
+      "market": "Fatehpur",
+      "district": "Fatehpur",
+      "observations": 66,
+      "avg_fqp_per_kg": 117.17,
+      "min_observed_per_kg": 80.0,
+      "max_observed_per_kg": 162.0,
+      "price_tier": "TOP_LOWEST"
+    },
+    {
+      "mango_variety": "Sindhri",
+      "market": "jalalpurpirwala",
+      "district": "Jalalpur Pirwala",
+      "observations": 80,
+      "avg_fqp_per_kg": 114.8,
+      "min_observed_per_kg": 40.0,
+      "max_observed_per_kg": 200.0,
+      "price_tier": "TOP_LOWEST"
+    }
+  ],
+  "q2_monthly_yearly_trends": [
+    {
+      "year": 2020,
+      "month": 5,
+      "season": "Early Harvest (Apr-May)",
+      "observations": 8,
+      "active_markets": 5,
+      "avg_fqp_per_kg": 107.04,
+      "min_per_kg": 52.0,
+      "max_per_kg": 155.0
+    },
+    {
+      "year": 2020,
+      "month": 6,
+      "season": "Peak Harvest (Jun-Jul)",
+      "observations": 1002,
+      "active_markets": 77,
+      "avg_fqp_per_kg": 114.48,
+      "min_per_kg": 17.0,
+      "max_per_kg": 210.0
+    },
+    {
+      "year": 2020,
+      "month": 7,
+      "season": "Peak Harvest (Jun-Jul)",
+      "observations": 2255,
+      "active_markets": 90,
+      "avg_fqp_per_kg": 101.51,
+      "min_per_kg": 36.0,
+      "max_per_kg": 205.0
+    },
+    {
+      "year": 2020,
+      "month": 8,
+      "season": "Mid-Late Harvest (Aug-Sep)",
+      "observations": 1993,
+      "active_markets": 90,
+      "avg_fqp_per_kg": 110.67,
+      "min_per_kg": 35.1,
+      "max_per_kg": 199.9
+    },
+    {
+      "year": 2020,
+      "month": 9,
+      "season": "Mid-Late Harvest (Aug-Sep)",
+      "observations": 1229,
+      "active_markets": 84,
+      "avg_fqp_per_kg": 117.91,
+      "min_per_kg": 45.0,
+      "max_per_kg": 205.0
+    },
+    {
+      "year": 2020,
+      "month": 10,
+      "season": "Off-Season / Late (Oct-Mar)",
+      "observations": 182,
+      "active_markets": 33,
+      "avg_fqp_per_kg": 154.24,
+      "min_per_kg": 80.0,
+      "max_per_kg": 205.0
+    },
+    {
+      "year": 2021,
+      "month": 5,
+      "season": "Early Harvest (Apr-May)",
+      "observations": 1973,
+      "active_markets": 90,
+      "avg_fqp_per_kg": 115.3,
+      "min_per_kg": 34.0,
+      "max_per_kg": 330.0
+    },
+    {
+      "year": 2021,
+      "month": 6,
+      "season": "Peak Harvest (Jun-Jul)",
+      "observations": 6046,
+      "active_markets": 96,
+      "avg_fqp_per_kg": 90.76,
+      "min_per_kg": 16.0,
+      "max_per_kg": 230.0
+    },
+    {
+      "year": 2021,
+      "month": 7,
+      "season": "Peak Harvest (Jun-Jul)",
+      "observations": 5198,
+      "active_markets": 94,
+      "avg_fqp_per_kg": 82.18,
+      "min_per_kg": 20.0,
+      "max_per_kg": 180.0
+    },
+    {
+      "year": 2021,
+      "month": 8,
+      "season": "Mid-Late Harvest (Aug-Sep)",
+      "observations": 2580,
+      "active_markets": 93,
+      "avg_fqp_per_kg": 95.28,
+      "min_per_kg": 30.0,
+      "max_per_kg": 210.0
+    },
+    {
+      "year": 2021,
+      "month": 9,
+      "season": "Mid-Late Harvest (Aug-Sep)",
+      "observations": 1211,
+      "active_markets": 81,
+      "avg_fqp_per_kg": 116.62,
+      "min_per_kg": 30.0,
+      "max_per_kg": 232.0
+    },
+    {
+      "year": 2021,
+      "month": 10,
+      "season": "Off-Season / Late (Oct-Mar)",
+      "observations": 36,
+      "active_markets": 14,
+      "avg_fqp_per_kg": 195.09,
+      "min_per_kg": 78.0,
+      "max_per_kg": 252.0
+    },
+    {
+      "year": 2022,
+      "month": 5,
+      "season": "Early Harvest (Apr-May)",
+      "observations": 2843,
+      "active_markets": 109,
+      "avg_fqp_per_kg": 128.4,
+      "min_per_kg": 35.0,
+      "max_per_kg": 242.0
+    },
+    {
+      "year": 2022,
+      "month": 6,
+      "season": "Peak Harvest (Jun-Jul)",
+      "observations": 7371,
+      "active_markets": 109,
+      "avg_fqp_per_kg": 117.64,
+      "min_per_kg": 27.0,
+      "max_per_kg": 290.0
+    },
+    {
+      "year": 2022,
+      "month": 7,
+      "season": "Peak Harvest (Jun-Jul)",
+      "observations": 4996,
+      "active_markets": 109,
+      "avg_fqp_per_kg": 121.53,
+      "min_per_kg": 28.0,
+      "max_per_kg": 250.0
+    },
+    {
+      "year": 2022,
+      "month": 8,
+      "season": "Mid-Late Harvest (Aug-Sep)",
+      "observations": 2581,
+      "active_markets": 104,
+      "avg_fqp_per_kg": 135.24,
+      "min_per_kg": 41.0,
+      "max_per_kg": 260.0
+    },
+    {
+      "year": 2022,
+      "month": 9,
+      "season": "Mid-Late Harvest (Aug-Sep)",
+      "observations": 994,
+      "active_markets": 73,
+      "avg_fqp_per_kg": 150.11,
+      "min_per_kg": 54.0,
+      "max_per_kg": 282.0
+    },
+    {
+      "year": 2022,
+      "month": 10,
+      "season": "Off-Season / Late (Oct-Mar)",
+      "observations": 75,
+      "active_markets": 10,
+      "avg_fqp_per_kg": 203.88,
+      "min_per_kg": 130.0,
+      "max_per_kg": 300.0
+    },
+    {
+      "year": 2023,
+      "month": 5,
+      "season": "Early Harvest (Apr-May)",
+      "observations": 2833,
+      "active_markets": 98,
+      "avg_fqp_per_kg": 160.13,
+      "min_per_kg": 45.0,
+      "max_per_kg": 360.5
+    },
+    {
+      "year": 2023,
+      "month": 6,
+      "season": "Peak Harvest (Jun-Jul)",
+      "observations": 6859,
+      "active_markets": 104,
+      "avg_fqp_per_kg": 137.28,
+      "min_per_kg": 30.0,
+      "max_per_kg": 365.0
+    },
+    {
+      "year": 2023,
+      "month": 7,
+      "season": "Peak Harvest (Jun-Jul)",
+      "observations": 7914,
+      "active_markets": 106,
+      "avg_fqp_per_kg": 119.21,
+      "min_per_kg": 40.0,
+      "max_per_kg": 600.0
+    },
+    {
+      "year": 2023,
+      "month": 8,
+      "season": "Mid-Late Harvest (Aug-Sep)",
+      "observations": 4366,
+      "active_markets": 103,
+      "avg_fqp_per_kg": 128.63,
+      "min_per_kg": 40.0,
+      "max_per_kg": 322.0
+    },
+    {
+      "year": 2023,
+      "month": 9,
+      "season": "Mid-Late Harvest (Aug-Sep)",
+      "observations": 1928,
+      "active_markets": 94,
+      "avg_fqp_per_kg": 164.02,
+      "min_per_kg": 50.0,
+      "max_per_kg": 365.0
+    },
+    {
+      "year": 2023,
+      "month": 10,
+      "season": "Off-Season / Late (Oct-Mar)",
+      "observations": 178,
+      "active_markets": 33,
+      "avg_fqp_per_kg": 221.91,
+      "min_per_kg": 90.0,
+      "max_per_kg": 300.0
+    },
+    {
+      "year": 2024,
+      "month": 5,
+      "season": "Early Harvest (Apr-May)",
+      "observations": 2075,
+      "active_markets": 91,
+      "avg_fqp_per_kg": 154.92,
+      "min_per_kg": 55.0,
+      "max_per_kg": 426.0
+    },
+    {
+      "year": 2024,
+      "month": 6,
+      "season": "Peak Harvest (Jun-Jul)",
+      "observations": 5537,
+      "active_markets": 101,
+      "avg_fqp_per_kg": 145.4,
+      "min_per_kg": 35.0,
+      "max_per_kg": 370.0
+    },
+    {
+      "year": 2024,
+      "month": 7,
+      "season": "Peak Harvest (Jun-Jul)",
+      "observations": 8108,
+      "active_markets": 97,
+      "avg_fqp_per_kg": 145.94,
+      "min_per_kg": 30.0,
+      "max_per_kg": 550.0
+    },
+    {
+      "year": 2024,
+      "month": 8,
+      "season": "Mid-Late Harvest (Aug-Sep)",
+      "observations": 4832,
+      "active_markets": 93,
+      "avg_fqp_per_kg": 164.26,
+      "min_per_kg": 30.0,
+      "max_per_kg": 332.0
+    },
+    {
+      "year": 2024,
+      "month": 9,
+      "season": "Mid-Late Harvest (Aug-Sep)",
+      "observations": 2247,
+      "active_markets": 89,
+      "avg_fqp_per_kg": 161.15,
+      "min_per_kg": 30.0,
+      "max_per_kg": 325.0
+    },
+    {
+      "year": 2024,
+      "month": 10,
+      "season": "Off-Season / Late (Oct-Mar)",
+      "observations": 616,
+      "active_markets": 57,
+      "avg_fqp_per_kg": 166.42,
+      "min_per_kg": 86.95,
+      "max_per_kg": 270.0
+    },
+    {
+      "year": 2025,
+      "month": 5,
+      "season": "Early Harvest (Apr-May)",
+      "observations": 2395,
+      "active_markets": 94,
+      "avg_fqp_per_kg": 182.27,
+      "min_per_kg": 64.0,
+      "max_per_kg": 462.0
+    },
+    {
+      "year": 2025,
+      "month": 6,
+      "season": "Peak Harvest (Jun-Jul)",
+      "observations": 5442,
+      "active_markets": 96,
+      "avg_fqp_per_kg": 175.47,
+      "min_per_kg": 21.0,
+      "max_per_kg": 390.0
+    },
+    {
+      "year": 2025,
+      "month": 7,
+      "season": "Peak Harvest (Jun-Jul)",
+      "observations": 6728,
+      "active_markets": 95,
+      "avg_fqp_per_kg": 160.9,
+      "min_per_kg": 30.0,
+      "max_per_kg": 465.0
+    },
+    {
+      "year": 2025,
+      "month": 8,
+      "season": "Mid-Late Harvest (Aug-Sep)",
+      "observations": 3435,
+      "active_markets": 96,
+      "avg_fqp_per_kg": 182.82,
+      "min_per_kg": 50.0,
+      "max_per_kg": 410.0
+    },
+    {
+      "year": 2025,
+      "month": 9,
+      "season": "Mid-Late Harvest (Aug-Sep)",
+      "observations": 1074,
+      "active_markets": 72,
+      "avg_fqp_per_kg": 221.25,
+      "min_per_kg": 21.0,
+      "max_per_kg": 372.0
+    },
+    {
+      "year": 2025,
+      "month": 10,
+      "season": "Off-Season / Late (Oct-Mar)",
+      "observations": 39,
+      "active_markets": 7,
+      "avg_fqp_per_kg": 314.78,
+      "min_per_kg": 185.0,
+      "max_per_kg": 352.0
+    },
+    {
+      "year": 2026,
+      "month": 5,
+      "season": "Early Harvest (Apr-May)",
+      "observations": 2139,
+      "active_markets": 88,
+      "avg_fqp_per_kg": 204.02,
+      "min_per_kg": 75.0,
+      "max_per_kg": 400.0
+    },
+    {
+      "year": 2026,
+      "month": 6,
+      "season": "Peak Harvest (Jun-Jul)",
+      "observations": 6442,
+      "active_markets": 91,
+      "avg_fqp_per_kg": 184.06,
+      "min_per_kg": 43.0,
+      "max_per_kg": 400.0
+    },
+    {
+      "year": 2026,
+      "month": 7,
+      "season": "Peak Harvest (Jun-Jul)",
+      "observations": 5240,
+      "active_markets": 88,
+      "avg_fqp_per_kg": 202.19,
+      "min_per_kg": 50.0,
+      "max_per_kg": 400.0
+    },
+    {
+      "year": 2026,
+      "month": 8,
+      "season": "Mid-Late Harvest (Aug-Sep)",
+      "observations": 2443,
+      "active_markets": 74,
+      "avg_fqp_per_kg": 236.89,
+      "min_per_kg": 50.0,
+      "max_per_kg": 382.0
+    },
+    {
+      "year": 2026,
+      "month": 9,
+      "season": "Mid-Late Harvest (Aug-Sep)",
+      "observations": 885,
+      "active_markets": 51,
+      "avg_fqp_per_kg": 260.92,
+      "min_per_kg": 50.0,
+      "max_per_kg": 410.0
+    },
+    {
+      "year": 2026,
+      "month": 10,
+      "season": "Off-Season / Late (Oct-Mar)",
+      "observations": 215,
+      "active_markets": 20,
+      "avg_fqp_per_kg": 319.54,
+      "min_per_kg": 230.0,
+      "max_per_kg": 380.0
+    }
+  ],
+  "q3_volatility_top20": [
+    {
+      "mango_variety": "Mango Desi",
+      "market": "MianChannu",
+      "observations": 164,
+      "avg_fqp_per_kg": 74.91,
+      "std_fqp_per_kg": 45.86,
+      "cv_pct": 61.22,
+      "avg_daily_spread_per_kg": 2.93,
+      "avg_spread_pct": 3.92
+    },
+    {
+      "mango_variety": "Mango Desi",
+      "market": "Sahiwal",
+      "observations": 142,
+      "avg_fqp_per_kg": 82.51,
+      "std_fqp_per_kg": 48.96,
+      "cv_pct": 59.33,
+      "avg_daily_spread_per_kg": 4.73,
+      "avg_spread_pct": 6.33
+    },
+    {
+      "mango_variety": "Mango Desi",
+      "market": "PirMahal",
+      "observations": 110,
+      "avg_fqp_per_kg": 89.83,
+      "std_fqp_per_kg": 49.44,
+      "cv_pct": 55.04,
+      "avg_daily_spread_per_kg": 2.42,
+      "avg_spread_pct": 3.0
+    },
+    {
+      "mango_variety": "Mango Desi",
+      "market": "Lahore",
+      "observations": 268,
+      "avg_fqp_per_kg": 63.24,
+      "std_fqp_per_kg": 33.65,
+      "cv_pct": 53.21,
+      "avg_daily_spread_per_kg": 3.4,
+      "avg_spread_pct": 5.72
+    },
+    {
+      "mango_variety": "Mango Desi",
+      "market": "ChackJhumra",
+      "observations": 181,
+      "avg_fqp_per_kg": 89.01,
+      "std_fqp_per_kg": 45.85,
+      "cv_pct": 51.51,
+      "avg_daily_spread_per_kg": 6.19,
+      "avg_spread_pct": 7.02
+    },
+    {
+      "mango_variety": "Mango Desi",
+      "market": "Khudian",
+      "observations": 107,
+      "avg_fqp_per_kg": 73.38,
+      "std_fqp_per_kg": 36.23,
+      "cv_pct": 49.37,
+      "avg_daily_spread_per_kg": 5.42,
+      "avg_spread_pct": 7.81
+    },
+    {
+      "mango_variety": "Mango Desi",
+      "market": "Yazman",
+      "observations": 73,
+      "avg_fqp_per_kg": 54.33,
+      "std_fqp_per_kg": 26.59,
+      "cv_pct": 48.94,
+      "avg_daily_spread_per_kg": 7.07,
+      "avg_spread_pct": 19.57
+    },
+    {
+      "mango_variety": "Chaunsa",
+      "market": "Yazman",
+      "observations": 109,
+      "avg_fqp_per_kg": 139.28,
+      "std_fqp_per_kg": 68.1,
+      "cv_pct": 48.89,
+      "avg_daily_spread_per_kg": 12.97,
+      "avg_spread_pct": 11.86
+    },
+    {
+      "mango_variety": "Mango Desi",
+      "market": "Sanglahill",
+      "observations": 122,
+      "avg_fqp_per_kg": 78.15,
+      "std_fqp_per_kg": 35.94,
+      "cv_pct": 45.99,
+      "avg_daily_spread_per_kg": 6.78,
+      "avg_spread_pct": 10.25
+    },
+    {
+      "mango_variety": "Mango Desi",
+      "market": "MandiBahaudin",
+      "observations": 27,
+      "avg_fqp_per_kg": 47.78,
+      "std_fqp_per_kg": 21.93,
+      "cv_pct": 45.89,
+      "avg_daily_spread_per_kg": 4.37,
+      "avg_spread_pct": 9.37
+    },
+    {
+      "mango_variety": "Mango Desi",
+      "market": "Okara",
+      "observations": 212,
+      "avg_fqp_per_kg": 82.61,
+      "std_fqp_per_kg": 37.67,
+      "cv_pct": 45.6,
+      "avg_daily_spread_per_kg": 5.02,
+      "avg_spread_pct": 6.82
+    },
+    {
+      "mango_variety": "Mango Desi",
+      "market": "Safdarabad",
+      "observations": 227,
+      "avg_fqp_per_kg": 62.28,
+      "std_fqp_per_kg": 27.65,
+      "cv_pct": 44.4,
+      "avg_daily_spread_per_kg": 4.29,
+      "avg_spread_pct": 7.64
+    },
+    {
+      "mango_variety": "Mango Desi",
+      "market": "Chiniot",
+      "observations": 378,
+      "avg_fqp_per_kg": 62.7,
+      "std_fqp_per_kg": 27.75,
+      "cv_pct": 44.26,
+      "avg_daily_spread_per_kg": 4.3,
+      "avg_spread_pct": 6.98
+    },
+    {
+      "mango_variety": "Mango Desi",
+      "market": "Sillanwali",
+      "observations": 283,
+      "avg_fqp_per_kg": 77.56,
+      "std_fqp_per_kg": 34.08,
+      "cv_pct": 43.94,
+      "avg_daily_spread_per_kg": 8.27,
+      "avg_spread_pct": 11.02
+    },
+    {
+      "mango_variety": "Chaunsa",
+      "market": "Layyah",
+      "observations": 380,
+      "avg_fqp_per_kg": 178.83,
+      "std_fqp_per_kg": 78.52,
+      "cv_pct": 43.91,
+      "avg_daily_spread_per_kg": 11.2,
+      "avg_spread_pct": 7.35
+    },
+    {
+      "mango_variety": "Mango Desi",
+      "market": "Sheikhupura",
+      "observations": 140,
+      "avg_fqp_per_kg": 60.74,
+      "std_fqp_per_kg": 26.03,
+      "cv_pct": 42.86,
+      "avg_daily_spread_per_kg": 3.81,
+      "avg_spread_pct": 6.82
+    },
+    {
+      "mango_variety": "Chaunsa",
+      "market": "Abdulhakim",
+      "observations": 372,
+      "avg_fqp_per_kg": 156.99,
+      "std_fqp_per_kg": 66.05,
+      "cv_pct": 42.07,
+      "avg_daily_spread_per_kg": 4.09,
+      "avg_spread_pct": 4.17
+    },
+    {
+      "mango_variety": "Anwar Ratol",
+      "market": "Taunsasharif",
+      "observations": 39,
+      "avg_fqp_per_kg": 153.97,
+      "std_fqp_per_kg": 64.72,
+      "cv_pct": 42.03,
+      "avg_daily_spread_per_kg": 9.23,
+      "avg_spread_pct": 6.78
+    },
+    {
+      "mango_variety": "Anwar Ratol",
+      "market": "Chichawatni",
+      "observations": 184,
+      "avg_fqp_per_kg": 129.47,
+      "std_fqp_per_kg": 54.12,
+      "cv_pct": 41.8,
+      "avg_daily_spread_per_kg": 10.41,
+      "avg_spread_pct": 9.56
+    },
+    {
+      "mango_variety": "Chaunsa",
+      "market": "Gojra",
+      "observations": 102,
+      "avg_fqp_per_kg": 160.4,
+      "std_fqp_per_kg": 66.88,
+      "cv_pct": 41.7,
+      "avg_daily_spread_per_kg": 18.82,
+      "avg_spread_pct": 12.69
+    }
+  ],
+  "yearly_summary": [
+    {
+      "year": 2020,
+      "observations": 6669,
+      "markets": 100,
+      "avg_fqp_per_kg": 110.67,
+      "min_kg": 17.0,
+      "max_kg": 210.0
+    },
+    {
+      "year": 2021,
+      "observations": 17044,
+      "markets": 102,
+      "avg_fqp_per_kg": 93.73,
+      "min_kg": 16.0,
+      "max_kg": 330.0
+    },
+    {
+      "year": 2022,
+      "observations": 18860,
+      "markets": 117,
+      "avg_fqp_per_kg": 124.76,
+      "min_kg": 27.0,
+      "max_kg": 300.0
+    },
+    {
+      "year": 2023,
+      "observations": 24078,
+      "markets": 108,
+      "avg_fqp_per_kg": 135.23,
+      "min_kg": 30.0,
+      "max_kg": 600.0
+    },
+    {
+      "year": 2024,
+      "observations": 23415,
+      "markets": 103,
+      "avg_fqp_per_kg": 152.39,
+      "min_kg": 30.0,
+      "max_kg": 550.0
+    },
+    {
+      "year": 2025,
+      "observations": 19113,
+      "markets": 103,
+      "avg_fqp_per_kg": 175.37,
+      "min_kg": 21.0,
+      "max_kg": 465.0
+    },
+    {
+      "year": 2026,
+      "observations": 17364,
+      "markets": 95,
+      "avg_fqp_per_kg": 205.02,
+      "min_kg": 43.0,
+      "max_kg": 410.0
+    }
+  ]
+}

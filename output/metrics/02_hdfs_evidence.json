@@ -1,0 +1,11 @@
+{
+  "hdfs_raw_path": "/user/abubakar/bigdata_project/raw/amis_punjab_raw.csv",
+  "size_bytes": 76137468,
+  "size_mb": 72.61,
+  "line_count_with_header": 577910,
+  "data_rows": 577909,
+  "configured_replication": 1,
+  "actual_replication": 1.0,
+  "total_blocks": 1,
+  "fsck_status": "HEALTHY"
+}

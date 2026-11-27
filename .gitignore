@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Data & models (local / HDFS only, per project guideline)
+data/raw/
+models/
+*.parquet
+*.pkl
+*.joblib
+
+# Local services
+mongo_data/
+.streamlit/
+*.pid
+
+# Secrets — never commit
+.env
+*.pem
+*.key
+credentials*.json
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

@@ -1,0 +1,260 @@
+{
+  "q1_top_market_varieties": [
+    {
+      "observations": 104,
+      "variety": "Anwar Ratol",
+      "market": "Sraialamgir",
+      "avg_fqp_kg": 320.6,
+      "max_kg": 344
+    },
+    {
+      "observations": 59,
+      "variety": "Anwar Ratol",
+      "market": "Hasanabdal",
+      "avg_fqp_kg": 270.6,
+      "max_kg": 346
+    },
+    {
+      "observations": 52,
+      "variety": "Chaunsa",
+      "market": "Farooqabad",
+      "avg_fqp_kg": 264.66,
+      "max_kg": 355
+    },
+    {
+      "observations": 34,
+      "variety": "Anwar Ratol",
+      "market": "Farooqabad",
+      "avg_fqp_kg": 262.79,
+      "max_kg": 365
+    },
+    {
+      "observations": 104,
+      "variety": "Anwar Ratol",
+      "market": "Nankana",
+      "avg_fqp_kg": 251.43,
+      "max_kg": 360
+    },
+    {
+      "observations": 28,
+      "variety": "Sindhri",
+      "market": "Farooqabad",
+      "avg_fqp_kg": 238.93,
+      "max_kg": 290
+    },
+    {
+      "observations": 198,
+      "variety": "Anwar Ratol",
+      "market": "Hazro",
+      "avg_fqp_kg": 235.8,
+      "max_kg": 373
+    },
+    {
+      "observations": 113,
+      "variety": "Chaunsa",
+      "market": "Hasanabdal",
+      "avg_fqp_kg": 232.38,
+      "max_kg": 341
+    },
+    {
+      "observations": 21,
+      "variety": "Anwar Ratol",
+      "market": "Pasroor",
+      "avg_fqp_kg": 230.67,
+      "max_kg": 280
+    },
+    {
+      "observations": 30,
+      "variety": "Chaunsa",
+      "market": "KachaKhu",
+      "avg_fqp_kg": 222.93,
+      "max_kg": 266
+    }
+  ],
+  "q2_variety_summary": [
+    {
+      "observations": 33081,
+      "variety": "Chaunsa",
+      "avg_fqp_kg": 168.6,
+      "min_kg": 24,
+      "max_kg": 465,
+      "avg_spread_pct": 6.73
+    },
+    {
+      "observations": 24358,
+      "variety": "Sindhri",
+      "avg_fqp_kg": 167.79,
+      "min_kg": 21,
+      "max_kg": 426,
+      "avg_spread_pct": 6.11
+    },
+    {
+      "observations": 20359,
+      "variety": "Anwar Ratol",
+      "avg_fqp_kg": 162.35,
+      "min_kg": 17,
+      "max_kg": 400,
+      "avg_spread_pct": 5.99
+    },
+    {
+      "observations": 20005,
+      "variety": "Dusehri",
+      "avg_fqp_kg": 143.04,
+      "min_kg": 35,
+      "max_kg": 400,
+      "avg_spread_pct": 6.48
+    },
+    {
+      "observations": 4088,
+      "variety": "Saharni",
+      "avg_fqp_kg": 112.87,
+      "min_kg": 32,
+      "max_kg": 275,
+      "avg_spread_pct": 6.8
+    },
+    {
+      "observations": 6801,
+      "variety": "Malda",
+      "avg_fqp_kg": 107.3,
+      "min_kg": 30,
+      "max_kg": 340,
+      "avg_spread_pct": 6.99
+    },
+    {
+      "observations": 17851,
+      "variety": "Mango Desi",
+      "avg_fqp_kg": 78.54,
+      "min_kg": 16,
+      "max_kg": 600,
+      "avg_spread_pct": 8.29
+    }
+  ],
+  "q3_multan_vs_major_mandis": [
+    {
+      "observations": 342,
+      "market": "Lahore",
+      "year": 2026,
+      "avg_fqp_kg": 244.49
+    },
+    {
+      "observations": 381,
+      "market": "Rawalpindi",
+      "year": 2026,
+      "avg_fqp_kg": 237.04
+    },
+    {
+      "observations": 296,
+      "market": "Multan",
+      "year": 2026,
+      "avg_fqp_kg": 200.44
+    },
+    {
+      "observations": 337,
+      "market": "Sargodha",
+      "year": 2026,
+      "avg_fqp_kg": 196.92
+    },
+    {
+      "observations": 457,
+      "market": "Faisalabad",
+      "year": 2026,
+      "avg_fqp_kg": 189.03
+    },
+    {
+      "observations": 313,
+      "market": "Lahore",
+      "year": 2025,
+      "avg_fqp_kg": 238.13
+    },
+    {
+      "observations": 378,
+      "market": "Rawalpindi",
+      "year": 2025,
+      "avg_fqp_kg": 174.6
+    },
+    {
+      "observations": 387,
+      "market": "Sargodha",
+      "year": 2025,
+      "avg_fqp_kg": 165.25
+    },
+    {
+      "observations": 327,
+      "market": "Multan",
+      "year": 2025,
+      "avg_fqp_kg": 163.59
+    },
+    {
+      "observations": 373,
+      "market": "Faisalabad",
+      "year": 2025,
+      "avg_fqp_kg": 152.23
+    },
+    {
+      "observations": 361,
+      "market": "Lahore",
+      "year": 2024,
+      "avg_fqp_kg": 166.85
+    },
+    {
+      "observations": 399,
+      "market": "Faisalabad",
+      "year": 2024,
+      "avg_fqp_kg": 146.18
+    },
+    {
+      "observations": 338,
+      "market": "Multan",
+      "year": 2024,
+      "avg_fqp_kg": 142.27
+    },
+    {
+      "observations": 506,
+      "market": "Sargodha",
+      "year": 2024,
+      "avg_fqp_kg": 138.77
+    },
+    {
+      "observations": 355,
+      "market": "Rawalpindi",
+      "year": 2024,
+      "avg_fqp_kg": 133.41
+    },
+    {
+      "observations": 363,
+      "market": "Lahore",
+      "year": 2023,
+      "avg_fqp_kg": 150.67
+    },
+    {
+      "observations": 348,
+      "market": "Multan",
+      "year": 2023,
+      "avg_fqp_kg": 147.52
+    },
+    {
+      "observations": 293,
+      "market": "Rawalpindi",
+      "year": 2023,
+      "avg_fqp_kg": 143.79
+    },
+    {
+      "observations": 384,
+      "market": "Faisalabad",
+      "year": 2023,
+      "avg_fqp_kg": 130.99
+    },
+    {
+      "observations": 375,
+      "market": "Sargodha",
+      "year": 2023,
+      "avg_fqp_kg": 123.79
+    },
+    {
+      "observations": 334,
+      "market": "Lahore",
+      "year": 2022,
+      "avg_fqp_kg": 132.06
+    }
+  ]
+}

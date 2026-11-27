@@ -1,0 +1,29 @@
+mango_variety,market,district,observations,avg_fqp_per_kg,min_observed_per_kg,max_observed_per_kg,price_tier
+Anwar Ratol,Sraialamgir,Sarai Alamgir,104,320.6,290.0,344.0,TOP_HIGHEST
+Anwar Ratol,Hasanabdal,Hasan Abdal,59,270.6,118.0,346.0,TOP_HIGHEST
+Anwar Ratol,Kamalia,Kamalia,22,100.86,80.0,126.0,TOP_LOWEST
+Anwar Ratol,Fatehpur,Fatehpur,16,75.88,59.0,114.0,TOP_LOWEST
+Chaunsa,Farooqabad,Farooqabad,52,264.66,160.0,355.0,TOP_HIGHEST
+Chaunsa,Hasanabdal,Hasan Abdal,113,232.38,90.0,341.0,TOP_HIGHEST
+Chaunsa,HasalPur,Hasilpur,37,109.99,45.0,192.0,TOP_LOWEST
+Chaunsa,AhmadPurEast,Ahmadpur East,136,107.35,45.0,170.0,TOP_LOWEST
+Dusehri,Farooqabad,Farooqabad,42,200.54,130.0,265.0,TOP_HIGHEST
+Dusehri,Chunian,Chunian,172,173.08,95.0,252.0,TOP_HIGHEST
+Dusehri,Fatehpur,Fatehpur,26,90.0,55.0,140.0,TOP_LOWEST
+Dusehri,Piplan,Piplan,105,69.13,36.0,108.0,TOP_LOWEST
+Malda,Sraialamgir,Sarai Alamgir,68,174.85,142.0,205.0,TOP_HIGHEST
+Malda,Hazro,Hazro,114,136.29,98.0,186.0,TOP_HIGHEST
+Malda,Qadirpurrawan,Qadirpur Rawan,19,61.63,40.0,104.0,TOP_LOWEST
+Malda,HujraShahmuqeem,Hujra Shah Muqeem,28,49.64,36.0,68.0,TOP_LOWEST
+Mango Desi,Chakwal,Chakwal,16,119.91,90.0,170.0,TOP_HIGHEST
+Mango Desi,Sraialamgir,Sarai Alamgir,115,112.5,78.0,142.0,TOP_HIGHEST
+Mango Desi,MandiBahaudin,Mandi Bahauddin,27,47.78,16.0,105.0,TOP_LOWEST
+Mango Desi,Muridke,Muridke,31,39.58,36.0,52.0,TOP_LOWEST
+Saharni,LalaMusa,Lala Musa,53,156.13,130.0,200.0,TOP_HIGHEST
+Saharni,Sraialamgir,Sarai Alamgir,57,155.54,125.0,189.0,TOP_HIGHEST
+Saharni,HujraShahmuqeem,Hujra Shah Muqeem,146,87.56,32.0,212.0,TOP_LOWEST
+Saharni,PakPattan,Pakpattan,52,84.74,43.48,157.0,TOP_LOWEST
+Sindhri,Farooqabad,Farooqabad,28,238.93,145.0,290.0,TOP_HIGHEST
+Sindhri,Hazro,Hazro,221,211.9,147.0,391.0,TOP_HIGHEST
+Sindhri,Fatehpur,Fatehpur,66,117.17,80.0,162.0,TOP_LOWEST
+Sindhri,jalalpurpirwala,Jalalpur Pirwala,80,114.8,40.0,200.0,TOP_LOWEST

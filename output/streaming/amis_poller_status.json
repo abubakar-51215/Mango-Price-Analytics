@@ -1,0 +1,18 @@
+{
+  "last_checked": "2026-11-24 02:49:15",
+  "source_date": "2026-10-20",
+  "portal_date_banner": "2026-11-24",
+  "last_new_update": "2026-10-20",
+  "data_status": "NO_NEW_OFFICIAL_MANGO_REPORT",
+  "event_type": "Official AMIS Poll",
+  "topic_official": "amis-official-updates",
+  "topic_replay": "mango-replay-demo",
+  "active_markets_on_portal": 0,
+  "new_published_count": 0,
+  "latest_historical_mango": {
+    "date": "2026-10-20",
+    "market": "Hazro",
+    "variety": "Chaunsa",
+    "fqp_per_kg": 330.0
+  }
+}

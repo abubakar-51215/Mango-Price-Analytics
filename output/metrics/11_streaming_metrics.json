@@ -1,0 +1,42 @@
+{
+  "topics": [
+    "amis-official-updates",
+    "mango-replay-demo"
+  ],
+  "bootstrap_servers": "127.0.0.1:9092",
+  "hdfs_stream_parquet": "hdfs://localhost:9000/user/abubakar/bigdata_project/streaming/events",
+  "hdfs_checkpoint": "hdfs://localhost:9000/user/abubakar/bigdata_project/streaming/checkpoints",
+  "hdfs_persisted_events": 480,
+  "mongodb_persisted_events": 480,
+  "topic_counts": {
+    "mango-replay-demo": 480
+  },
+  "grade_breakdown": {
+    "FQP_MODAL": 160,
+    "MAX_QUOTE": 160,
+    "MIN_QUOTE": 160
+  },
+  "source_modes_observed": [
+    "AMIS_DAILY_REPLAY"
+  ],
+  "latest_event": {
+    "event_id": "AMIS-20261020-00159-MAX",
+    "commodity": "Mango(Chounsa)",
+    "grade": "MAX_QUOTE",
+    "kafka_ingest_ts": "2026-11-24 02:49:29.061000",
+    "kafka_topic": "mango-replay-demo",
+    "market": "Hazro",
+    "max_price_per_kg": 337.0,
+    "min_price_per_kg": 323.0,
+    "price_per_kg": 337.0,
+    "province": "Punjab",
+    "quantity_kg": null,
+    "sold_price_pkr": null,
+    "source": "AMIS_Punjab",
+    "source_date": "2026-10-20",
+    "source_mode": "AMIS_DAILY_REPLAY",
+    "stream_timestamp": "2026-11-23T21:49:29Z",
+    "unit": "PKR/kg",
+    "variety": "Chaunsa"
+  }
+}

@@ -1,0 +1,331 @@
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/home/abubakar/tools/hive/lib/log4j-slf4j-impl-2.18.0.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/usr/local/hadoop/share/hadoop/common/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.apache.logging.slf4j.Log4jLoggerFactory]
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/home/abubakar/tools/hive/lib/log4j-slf4j-impl-2.18.0.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/usr/local/hadoop/share/hadoop/common/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.apache.logging.slf4j.Log4jLoggerFactory]
+26/11/24 02:45:06 [main]: WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Hive Session ID = 2e00f21d-d87c-4208-b33c-293581b91054
+26/11/24 02:45:08 [main]: WARN hikari.HikariConfig: objectstore - leakDetectionThreshold is less than 2000ms or more than maxLifetime, disabling it.
+26/11/24 02:45:09 [main]: WARN hikari.HikariConfig: objectstore-secondary - leakDetectionThreshold is less than 2000ms or more than maxLifetime, disabling it.
+26/11/24 02:45:09 [main]: WARN DataNucleus.MetaData: Metadata has jdbc-type of null yet this is not valid. Ignored
+26/11/24 02:45:09 [main]: WARN DataNucleus.MetaData: Metadata has jdbc-type of null yet this is not valid. Ignored
+26/11/24 02:45:09 [main]: WARN DataNucleus.MetaData: Metadata has jdbc-type of null yet this is not valid. Ignored
+26/11/24 02:45:09 [main]: WARN DataNucleus.MetaData: Metadata has jdbc-type of null yet this is not valid. Ignored
+26/11/24 02:45:09 [main]: WARN DataNucleus.MetaData: Metadata has jdbc-type of null yet this is not valid. Ignored
+26/11/24 02:45:09 [main]: WARN DataNucleus.MetaData: Metadata has jdbc-type of null yet this is not valid. Ignored
+26/11/24 02:45:10 [main]: WARN DataNucleus.MetaData: Metadata has jdbc-type of null yet this is not valid. Ignored
+26/11/24 02:45:10 [main]: WARN DataNucleus.MetaData: Metadata has jdbc-type of null yet this is not valid. Ignored
+26/11/24 02:45:10 [main]: WARN DataNucleus.MetaData: Metadata has jdbc-type of null yet this is not valid. Ignored
+26/11/24 02:45:10 [main]: WARN DataNucleus.MetaData: Metadata has jdbc-type of null yet this is not valid. Ignored
+26/11/24 02:45:10 [main]: WARN DataNucleus.MetaData: Metadata has jdbc-type of null yet this is not valid. Ignored
+26/11/24 02:45:10 [main]: WARN DataNucleus.MetaData: Metadata has jdbc-type of null yet this is not valid. Ignored
+26/11/24 02:45:11 [main]: WARN exec.FunctionRegistry: UDF Class org.apache.hive.org.apache.datasketches.hive.cpc.UnionSketchUDF does not have description. Please annotate the class with the org.apache.hadoop.hive.ql.exec.Description annotation and provide the description of the function.
+26/11/24 02:45:11 [main]: WARN exec.FunctionRegistry: UDF Class org.apache.hive.org.apache.datasketches.hive.hll.UnionSketchUDF does not have description. Please annotate the class with the org.apache.hadoop.hive.ql.exec.Description annotation and provide the description of the function.
+26/11/24 02:45:11 [main]: WARN exec.FunctionRegistry: UDF Class org.apache.hive.org.apache.datasketches.hive.theta.IntersectSketchUDF does not have description. Please annotate the class with the org.apache.hadoop.hive.ql.exec.Description annotation and provide the description of the function.
+26/11/24 02:45:11 [main]: WARN exec.FunctionRegistry: UDF Class org.apache.hive.org.apache.datasketches.hive.theta.EstimateSketchUDF does not have description. Please annotate the class with the org.apache.hadoop.hive.ql.exec.Description annotation and provide the description of the function.
+26/11/24 02:45:11 [main]: WARN exec.FunctionRegistry: UDF Class org.apache.hive.org.apache.datasketches.hive.theta.ExcludeSketchUDF does not have description. Please annotate the class with the org.apache.hadoop.hive.ql.exec.Description annotation and provide the description of the function.
+26/11/24 02:45:11 [main]: WARN exec.FunctionRegistry: UDF Class org.apache.hive.org.apache.datasketches.hive.theta.UnionSketchUDF does not have description. Please annotate the class with the org.apache.hadoop.hive.ql.exec.Description annotation and provide the description of the function.
+26/11/24 02:45:11 [main]: WARN exec.FunctionRegistry: UDF Class org.apache.hive.org.apache.datasketches.hive.tuple.ArrayOfDoublesSketchToValuesUDTF does not have description. Please annotate the class with the org.apache.hadoop.hive.ql.exec.Description annotation and provide the description of the function.
+26/11/24 02:45:11 [main]: WARN session.SessionState: Configuration hive.reloadable.aux.jars.path not specified
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+26/11/24 02:45:16 [3b707b5f-0038-4019-b640-a52f4839be93 main]: WARN calcite.RelOptHiveTable: No Stats for bigdata_project_db@mango_prices_hive, Columns: market, district, fqp_per_kg
+No Stats for bigdata_project_db@mango_prices_hive, Columns: market, district, fqp_per_kg
+26/11/24 02:45:17 [HiveServer2-Background-Pool: Thread-70]: WARN ql.Driver: Hive-on-MR is deprecated in Hive 2 and may not be available in the future versions. Consider using a different execution engine (i.e. tez) or using Hive 1.X releases.
+Query ID = abubakar_20261124024514_d3063203-028b-495d-9d7b-871c45b81f07
+Total jobs = 3
+Launching Job 1 out of 3
+Number of reduce tasks not specified. Estimated from input data size: 1
+In order to change the average load for a reducer (in bytes):
+  set hive.exec.reducers.bytes.per.reducer=<number>
+In order to limit the maximum number of reducers:
+  set hive.exec.reducers.max=<number>
+In order to set a constant number of reducers:
+  set mapreduce.job.reduces=<number>
+26/11/24 02:45:17 [HiveServer2-Background-Pool: Thread-70]: WARN impl.MetricsSystemImpl: JobTracker metrics system already initialized!
+26/11/24 02:45:17 [HiveServer2-Background-Pool: Thread-70]: WARN mapreduce.JobResourceUploader: Hadoop command-line option parsing not performed. Implement the Tool interface and execute your application with ToolRunner to remedy this.
+Job running in-process (local Hadoop)
+26/11/24 02:45:19 [pool-14-thread-1]: WARN impl.MetricsSystemImpl: JobTracker metrics system already initialized!
+2026-11-24 02:45:19,548 Stage-1 map = 100%,  reduce = 0%, Cumulative CPU 1.75 sec
+2026-11-24 02:45:20,553 Stage-1 map = 100%,  reduce = 100%, Cumulative CPU 2.23 sec
+MapReduce Total cumulative CPU time: 2 seconds 230 msec
+Ended Job = job_local1626423304_0001
+Launching Job 2 out of 3
+Number of reduce tasks not specified. Estimated from input data size: 1
+In order to change the average load for a reducer (in bytes):
+  set hive.exec.reducers.bytes.per.reducer=<number>
+In order to limit the maximum number of reducers:
+  set hive.exec.reducers.max=<number>
+In order to set a constant number of reducers:
+  set mapreduce.job.reduces=<number>
+26/11/24 02:45:20 [HiveServer2-Background-Pool: Thread-70]: WARN impl.MetricsSystemImpl: JobTracker metrics system already initialized!
+26/11/24 02:45:20 [HiveServer2-Background-Pool: Thread-70]: WARN impl.MetricsSystemImpl: JobTracker metrics system already initialized!
+26/11/24 02:45:20 [HiveServer2-Background-Pool: Thread-70]: WARN mapreduce.JobResourceUploader: Hadoop command-line option parsing not performed. Implement the Tool interface and execute your application with ToolRunner to remedy this.
+Job running in-process (local Hadoop)
+26/11/24 02:45:21 [pool-18-thread-1]: WARN impl.MetricsSystemImpl: JobTracker metrics system already initialized!
+2026-11-24 02:45:21,974 Stage-2 map = 100%,  reduce = 100%, Cumulative CPU 0.4 sec
+MapReduce Total cumulative CPU time: 400 msec
+Ended Job = job_local5008604_0002
+Launching Job 3 out of 3
+Number of reduce tasks determined at compile time: 1
+In order to change the average load for a reducer (in bytes):
+  set hive.exec.reducers.bytes.per.reducer=<number>
+In order to limit the maximum number of reducers:
+  set hive.exec.reducers.max=<number>
+In order to set a constant number of reducers:
+  set mapreduce.job.reduces=<number>
+26/11/24 02:45:22 [HiveServer2-Background-Pool: Thread-70]: WARN impl.MetricsSystemImpl: JobTracker metrics system already initialized!
+26/11/24 02:45:22 [HiveServer2-Background-Pool: Thread-70]: WARN impl.MetricsSystemImpl: JobTracker metrics system already initialized!
+26/11/24 02:45:22 [HiveServer2-Background-Pool: Thread-70]: WARN mapreduce.JobResourceUploader: Hadoop command-line option parsing not performed. Implement the Tool interface and execute your application with ToolRunner to remedy this.
+Job running in-process (local Hadoop)
+26/11/24 02:45:22 [pool-22-thread-1]: WARN impl.MetricsSystemImpl: JobTracker metrics system already initialized!
+2026-11-24 02:45:23,393 Stage-3 map = 100%,  reduce = 100%, Cumulative CPU 0.2 sec
+MapReduce Total cumulative CPU time: 200 msec
+Ended Job = job_local1171170081_0003
+MapReduce Jobs Launched: 
+Stage-Stage-1:  Cumulative CPU: 2.23 sec   HDFS Read: 817144 HDFS Write: 0 HDFS EC Read: 0 SUCCESS
+Stage-Stage-2:  Cumulative CPU: 0.4 sec   HDFS Read: 817144 HDFS Write: 0 HDFS EC Read: 0 SUCCESS
+Stage-Stage-3:  Cumulative CPU: 0.2 sec   HDFS Read: 817144 HDFS Write: 0 HDFS EC Read: 0 SUCCESS
+Total MapReduce CPU Time Spent: 2 seconds 830 msec
++-----------------+------------------+----------------+-----------------+------------------------+--------------------+
+|     market      |     district     | total_reports  | avg_fqp_per_kg  | punjab_market_mean_kg  | pct_vs_punjab_avg  |
++-----------------+------------------+----------------+-----------------+------------------------+--------------------+
+| Farooqabad      | Farooqabad       | 182            | 224.62          | 145.15                 | 54.75              |
+| Shakargarh      | Shakargarh       | 426            | 203.67          | 145.15                 | 40.32              |
+| Narowal         | Narowal          | 571            | 200.7           | 145.15                 | 38.27              |
+| Sraialamgir     | Sarai Alamgir    | 1487           | 199.66          | 145.15                 | 37.56              |
+| Hasanabdal      | Hasan Abdal      | 447            | 191.74          | 145.15                 | 32.1               |
+| Hazro           | Hazro            | 1206           | 186.03          | 145.15                 | 28.17              |
+| KachaKhu        | Kacha Khuh       | 83             | 177.69          | 145.15                 | 22.42              |
+| Nankana         | Nankana Sahib    | 1422           | 175.06          | 145.15                 | 20.61              |
+| JalalPurJattan  | Jalalpur Jattan  | 833            | 174.83          | 145.15                 | 20.45              |
+| BahawalNagar    | Bahawalnagar     | 618            | 171.97          | 145.15                 | 18.48              |
+| Pindibhattian   | Pindi Bhattian   | 447            | 171.51          | 145.15                 | 18.16              |
+| Hafizabad       | Hafizabad        | 1042           | 170.55          | 145.15                 | 17.5               |
+| Lahore          | Lahore           | 2240           | 170.04          | 145.15                 | 17.15              |
+| TTSingh         | Toba Tek Singh   | 774            | 169.61          | 145.15                 | 16.85              |
+| Sheikhupura     | Sheikhupura      | 1198           | 169.3           | 145.15                 | 16.64              |
++-----------------+------------------+----------------+-----------------+------------------------+--------------------+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+26/11/24 02:45:23 [3b707b5f-0038-4019-b640-a52f4839be93 main]: WARN calcite.RelOptHiveTable: No Stats for bigdata_project_db@mango_prices_hive, Columns: min_price_per_kg, fqp_per_kg, mango_variety, season, max_price_per_kg
+No Stats for bigdata_project_db@mango_prices_hive, Columns: min_price_per_kg, fqp_per_kg, mango_variety, season, max_price_per_kg
+26/11/24 02:45:23 [HiveServer2-Background-Pool: Thread-256]: WARN ql.Driver: Hive-on-MR is deprecated in Hive 2 and may not be available in the future versions. Consider using a different execution engine (i.e. tez) or using Hive 1.X releases.
+Query ID = abubakar_20261124024523_fd371b3f-6371-44de-ac19-4429a0ea0524
+Total jobs = 2
+Launching Job 1 out of 2
+Number of reduce tasks not specified. Estimated from input data size: 1
+In order to change the average load for a reducer (in bytes):
+  set hive.exec.reducers.bytes.per.reducer=<number>
+In order to limit the maximum number of reducers:
+  set hive.exec.reducers.max=<number>
+In order to set a constant number of reducers:
+  set mapreduce.job.reduces=<number>
+26/11/24 02:45:23 [HiveServer2-Background-Pool: Thread-256]: WARN impl.MetricsSystemImpl: JobTracker metrics system already initialized!
+26/11/24 02:45:23 [HiveServer2-Background-Pool: Thread-256]: WARN impl.MetricsSystemImpl: JobTracker metrics system already initialized!
+26/11/24 02:45:23 [HiveServer2-Background-Pool: Thread-256]: WARN mapreduce.JobResourceUploader: Hadoop command-line option parsing not performed. Implement the Tool interface and execute your application with ToolRunner to remedy this.
+Job running in-process (local Hadoop)
+26/11/24 02:45:24 [pool-26-thread-1]: WARN impl.MetricsSystemImpl: JobTracker metrics system already initialized!
+2026-11-24 02:45:25,169 Stage-1 map = 100%,  reduce = 100%, Cumulative CPU 0.77 sec
+MapReduce Total cumulative CPU time: 770 msec
+Ended Job = job_local184353657_0004
+Launching Job 2 out of 2
+Number of reduce tasks determined at compile time: 1
+In order to change the average load for a reducer (in bytes):
+  set hive.exec.reducers.bytes.per.reducer=<number>
+In order to limit the maximum number of reducers:
+  set hive.exec.reducers.max=<number>
+In order to set a constant number of reducers:
+  set mapreduce.job.reduces=<number>
+26/11/24 02:45:25 [HiveServer2-Background-Pool: Thread-256]: WARN impl.MetricsSystemImpl: JobTracker metrics system already initialized!
+26/11/24 02:45:25 [HiveServer2-Background-Pool: Thread-256]: WARN impl.MetricsSystemImpl: JobTracker metrics system already initialized!
+26/11/24 02:45:25 [HiveServer2-Background-Pool: Thread-256]: WARN mapreduce.JobResourceUploader: Hadoop command-line option parsing not performed. Implement the Tool interface and execute your application with ToolRunner to remedy this.
+Job running in-process (local Hadoop)
+26/11/24 02:45:25 [pool-30-thread-1]: WARN impl.MetricsSystemImpl: JobTracker metrics system already initialized!
+2026-11-24 02:45:26,546 Stage-2 map = 100%,  reduce = 100%, Cumulative CPU 0.16 sec
+MapReduce Total cumulative CPU time: 160 msec
+Ended Job = job_local590593955_0005
+MapReduce Jobs Launched: 
+Stage-Stage-1:  Cumulative CPU: 0.77 sec   HDFS Read: 1933846 HDFS Write: 0 HDFS EC Read: 0 SUCCESS
+Stage-Stage-2:  Cumulative CPU: 0.16 sec   HDFS Read: 1933846 HDFS Write: 0 HDFS EC Read: 0 SUCCESS
+Total MapReduce CPU Time Spent: 930 msec
++----------------+------------------------------+---------------+-----------------+---------+---------+
+| mango_variety  |            season            | observations  | avg_fqp_per_kg  | min_kg  | max_kg  |
++----------------+------------------------------+---------------+-----------------+---------+---------+
+| Anwar Ratol    | Early Harvest (Apr-May)      | 319           | 193.84          | 52.0    | 360.5   |
+| Anwar Ratol    | Off-Season / Late (Oct-Mar)  | 207           | 185.15          | 125.0   | 334.0   |
+| Anwar Ratol    | Mid-Late Harvest (Aug-Sep)   | 8527          | 164.64          | 21.0    | 400.0   |
+| Anwar Ratol    | Peak Harvest (Jun-Jul)       | 11306         | 159.31          | 17.0    | 390.0   |
+| Chaunsa        | Off-Season / Late (Oct-Mar)  | 1134          | 207.28          | 78.0    | 380.0   |
+| Chaunsa        | Mid-Late Harvest (Aug-Sep)   | 16495         | 171.27          | 24.0    | 410.0   |
+| Chaunsa        | Early Harvest (Apr-May)      | 49            | 168.72          | 91.0    | 290.0   |
+| Chaunsa        | Peak Harvest (Jun-Jul)       | 15403         | 162.89          | 32.0    | 465.0   |
+| Dusehri        | Early Harvest (Apr-May)      | 3279          | 154.33          | 53.0    | 400.0   |
+| Dusehri        | Mid-Late Harvest (Aug-Sep)   | 857           | 153.72          | 36.0    | 254.0   |
+| Dusehri        | Peak Harvest (Jun-Jul)       | 15869         | 140.12          | 35.0    | 347.0   |
+| Malda          | Early Harvest (Apr-May)      | 2103          | 125.11          | 45.0    | 240.0   |
+| Malda          | Mid-Late Harvest (Aug-Sep)   | 118           | 111.97          | 65.0    | 340.0   |
+| Malda          | Peak Harvest (Jun-Jul)       | 4580          | 99.01           | 30.0    | 275.0   |
+| Mango Desi     | Early Harvest (Apr-May)      | 1345          | 90.16           | 34.0    | 462.0   |
+| Mango Desi     | Mid-Late Harvest (Aug-Sep)   | 4838          | 86.12           | 30.0    | 295.0   |
+| Mango Desi     | Peak Harvest (Jun-Jul)       | 11668         | 74.05           | 16.0    | 600.0   |
+| Saharni        | Early Harvest (Apr-May)      | 1287          | 130.16          | 41.0    | 230.0   |
+| Saharni        | Mid-Late Harvest (Aug-Sep)   | 75            | 105.44          | 40.0    | 180.0   |
+| Saharni        | Peak Harvest (Jun-Jul)       | 2726          | 104.91          | 32.0    | 275.0   |
+| Sindhri        | Early Harvest (Apr-May)      | 5884          | 189.22          | 50.0    | 426.0   |
+| Sindhri        | Mid-Late Harvest (Aug-Sep)   | 888           | 181.47          | 68.0    | 337.0   |
+| Sindhri        | Peak Harvest (Jun-Jul)       | 17586         | 159.93          | 21.0    | 400.0   |
++----------------+------------------------------+---------------+-----------------+---------+---------+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+26/11/24 02:45:26 [3b707b5f-0038-4019-b640-a52f4839be93 main]: WARN calcite.RelOptHiveTable: No Stats for bigdata_project_db@mango_prices_hive, Columns: market, price_spread_per_kg, fqp_per_kg, mango_variety, spread_pct
+No Stats for bigdata_project_db@mango_prices_hive, Columns: market, price_spread_per_kg, fqp_per_kg, mango_variety, spread_pct
+26/11/24 02:45:26 [HiveServer2-Background-Pool: Thread-372]: WARN ql.Driver: Hive-on-MR is deprecated in Hive 2 and may not be available in the future versions. Consider using a different execution engine (i.e. tez) or using Hive 1.X releases.
+Query ID = abubakar_20261124024526_05753682-2244-4068-b6e8-2b12315efaf2
+Total jobs = 2
+Launching Job 1 out of 2
+Number of reduce tasks not specified. Estimated from input data size: 1
+In order to change the average load for a reducer (in bytes):
+  set hive.exec.reducers.bytes.per.reducer=<number>
+In order to limit the maximum number of reducers:
+  set hive.exec.reducers.max=<number>
+In order to set a constant number of reducers:
+  set mapreduce.job.reduces=<number>
+26/11/24 02:45:26 [HiveServer2-Background-Pool: Thread-372]: WARN impl.MetricsSystemImpl: JobTracker metrics system already initialized!
+26/11/24 02:45:26 [HiveServer2-Background-Pool: Thread-372]: WARN impl.MetricsSystemImpl: JobTracker metrics system already initialized!
+26/11/24 02:45:26 [HiveServer2-Background-Pool: Thread-372]: WARN mapreduce.JobResourceUploader: Hadoop command-line option parsing not performed. Implement the Tool interface and execute your application with ToolRunner to remedy this.
+Job running in-process (local Hadoop)
+26/11/24 02:45:27 [pool-34-thread-1]: WARN impl.MetricsSystemImpl: JobTracker metrics system already initialized!
+26/11/24 02:45:27 [pool-34-thread-1]: WARN lazybinary.LazyBinaryStruct: Missing fields! Expected 8 fields but only got 8! Last field end 42 and serialize buffer end 41. Ignoring similar problems.
+2026-11-24 02:45:28,296 Stage-1 map = 100%,  reduce = 100%, Cumulative CPU 0.7 sec
+MapReduce Total cumulative CPU time: 700 msec
+Ended Job = job_local385577144_0006
+Launching Job 2 out of 2
+Number of reduce tasks determined at compile time: 1
+In order to change the average load for a reducer (in bytes):
+  set hive.exec.reducers.bytes.per.reducer=<number>
+In order to limit the maximum number of reducers:
+  set hive.exec.reducers.max=<number>
+In order to set a constant number of reducers:
+  set mapreduce.job.reduces=<number>
+26/11/24 02:45:28 [HiveServer2-Background-Pool: Thread-372]: WARN impl.MetricsSystemImpl: JobTracker metrics system already initialized!
+26/11/24 02:45:28 [HiveServer2-Background-Pool: Thread-372]: WARN impl.MetricsSystemImpl: JobTracker metrics system already initialized!
+26/11/24 02:45:28 [HiveServer2-Background-Pool: Thread-372]: WARN mapreduce.JobResourceUploader: Hadoop command-line option parsing not performed. Implement the Tool interface and execute your application with ToolRunner to remedy this.
+Job running in-process (local Hadoop)
+26/11/24 02:45:28 [pool-38-thread-1]: WARN impl.MetricsSystemImpl: JobTracker metrics system already initialized!
+2026-11-24 02:45:29,633 Stage-2 map = 100%,  reduce = 100%, Cumulative CPU 0.17 sec
+MapReduce Total cumulative CPU time: 170 msec
+Ended Job = job_local74722052_0007
+MapReduce Jobs Launched: 
+Stage-Stage-1:  Cumulative CPU: 0.7 sec   HDFS Read: 3260536 HDFS Write: 0 HDFS EC Read: 0 SUCCESS
+Stage-Stage-2:  Cumulative CPU: 0.17 sec   HDFS Read: 3260536 HDFS Write: 0 HDFS EC Read: 0 SUCCESS
+Total MapReduce CPU Time Spent: 870 msec
++----------------+----------------+---------------+-----------------+------------------+-------------------------+-----------------+
+|     market     | mango_variety  | observations  | avg_fqp_per_kg  | price_stddev_kg  | avg_intraday_spread_kg  | avg_spread_pct  |
++----------------+----------------+---------------+-----------------+------------------+-------------------------+-----------------+
+| Nankana        | Anwar Ratol    | 104           | 251.43          | 79.14            | 16.71                   | 6.47            |
+| Layyah         | Chaunsa        | 380           | 178.83          | 78.52            | 11.2                    | 7.35            |
+| Rawalpindi     | Anwar Ratol    | 339           | 195.12          | 75.01            | 8.66                    | 5.05            |
+| Hafizabad      | Anwar Ratol    | 124           | 210.42          | 74.2             | 9.15                    | 4.78            |
+| Pindibhattian  | Chaunsa        | 150           | 192.1           | 73.29            | 7.04                    | 4.51            |
+| GujarKhan      | Chaunsa        | 388           | 192.88          | 71.95            | 5.96                    | 3.56            |
+| Gujranwala     | Chaunsa        | 409           | 185.82          | 70.53            | 9.32                    | 5.58            |
+| Jhang          | Chaunsa        | 445           | 188.69          | 69.61            | 6.49                    | 3.18            |
+| Hafizabad      | Chaunsa        | 330           | 190.4           | 69.57            | 9.09                    | 5.57            |
+| TALAGANG       | Anwar Ratol    | 152           | 202.01          | 69.13            | 2.0                     | 1.18            |
+| Hasanabdal     | Anwar Ratol    | 59            | 270.6           | 68.96            | 11.17                   | 4.3             |
+| GujarKhan      | Anwar Ratol    | 189           | 195.78          | 68.21            | 6.11                    | 3.41            |
+| Yazman         | Chaunsa        | 109           | 139.28          | 68.1             | 12.97                   | 11.86           |
+| Mamunkanjan    | Chaunsa        | 480           | 172.93          | 68.0             | 11.15                   | 7.44            |
+| Tandlianwala   | Chaunsa        | 497           | 171.48          | 67.69            | 12.49                   | 6.29            |
++----------------+----------------+---------------+-----------------+------------------+-------------------------+-----------------+
+
+26/11/24 02:45:29 [shutdown-hook-0]: WARN util.ShutdownHookManager: Shutdown in progress, cannot cancel a deleteOnExit
+26/11/24 02:45:29 [shutdown-hook-0]: WARN util.ShutdownHookManager: Shutdown in progress, cannot cancel a deleteOnExit

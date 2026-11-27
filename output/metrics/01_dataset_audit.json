@@ -1,0 +1,91 @@
+{
+  "source": "Agriculture Marketing Information Service (AMIS Punjab - http://www.amis.pk)",
+  "sources_verified": [
+    "AMIS_Punjab"
+  ],
+  "raw_file": "data/raw/amis_punjab_raw.csv",
+  "file_size_bytes": 76137468,
+  "file_size_mb": 72.61,
+  "exports_dir_size_mb": 72.61,
+  "sample_file_mb": 2.95,
+  "total_rows": 577909,
+  "mango_rows": 126580,
+  "unique_dates": 1496,
+  "date_min": "2020-05-16",
+  "date_max": "2026-11-19",
+  "mango_date_min": "2020-05-16",
+  "mango_date_max": "2026-10-20",
+  "unique_markets": 124,
+  "unique_districts": 124,
+  "unique_commodities": 13,
+  "mango_varieties_raw": [
+    "Mango (Malda)",
+    "Mango Desi",
+    "Mango Saharni",
+    "Mango(Anwer Ratol)",
+    "Mango(Chounsa)",
+    "Mango(Desahri)",
+    "Mango(Sindhri)"
+  ],
+  "mango_variety_counts": {
+    "Mango(Chounsa)": 33088,
+    "Mango(Sindhri)": 24364,
+    "Mango(Anwer Ratol)": 20364,
+    "Mango(Desahri)": 20008,
+    "Mango Desi": 17862,
+    "Mango (Malda)": 6804,
+    "Mango Saharni": 4090
+  },
+  "commodity_counts": {
+    "Tomato": 79157,
+    "Onion": 78898,
+    "Brinjal": 77153,
+    "Green Chilli": 72785,
+    "Cabbage": 72454,
+    "Cauliflower": 70882,
+    "Mango(Chounsa)": 33088,
+    "Mango(Sindhri)": 24364,
+    "Mango(Anwer Ratol)": 20364,
+    "Mango(Desahri)": 20008,
+    "Mango Desi": 17862,
+    "Mango (Malda)": 6804,
+    "Mango Saharni": 4090
+  },
+  "units": [
+    "PKR/100kg"
+  ],
+  "exact_row_duplicates": 0,
+  "duplicate_keys_date_market_cid": 0,
+  "duplicate_keys_date_market_comm_fqp": 0,
+  "invalid_dates": 0,
+  "negative_or_zero_prices": 0,
+  "clerical_price_typos_detected": 184,
+  "mango_clerical_typos_detected": 37,
+  "clerical_typo_rule_breakdown": {
+    "min_lt_500": 76,
+    "max_gt_60000": 83,
+    "min_gt_max": 0,
+    "ratio_gt_5": 47,
+    "mango_min_lt_1500": 24,
+    "generic_union": 184,
+    "mango_only_extra_rejected": 3,
+    "spark_total_rejected_union": 187
+  },
+  "null_counts": {
+    "date": 0,
+    "province": 0,
+    "district": 0,
+    "market": 0,
+    "market_id": 0,
+    "commodity_id": 0,
+    "commodity": 0,
+    "category": 0,
+    "min_price": 0,
+    "max_price": 0,
+    "fqp": 0,
+    "arrival_quantity": 513389,
+    "unit": 0,
+    "source": 0,
+    "extracted_at": 0
+  }
+}

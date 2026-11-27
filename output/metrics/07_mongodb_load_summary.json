@@ -1,0 +1,38 @@
+{
+  "database": "bigdata_project",
+  "collections": {
+    "mango_prices": 126543,
+    "market_summaries": 122,
+    "commodity_overview": 13
+  },
+  "sample_mango_document": {
+    "location": {
+      "province": "Punjab",
+      "district": "Qila Didar Singh",
+      "market": "Qiladedarsingh",
+      "market_id": "119"
+    },
+    "commodity": {
+      "name": "Mango(Anwer Ratol)",
+      "variety": "Anwar Ratol",
+      "commodity_id": 62
+    },
+    "temporal": {
+      "date": "2020-05-16",
+      "year": 2020,
+      "month": 5,
+      "season": "Early Harvest (Apr-May)"
+    },
+    "prices": {
+      "min_kg": 52.0,
+      "max_kg": 57.0,
+      "fqp_kg": 54.5,
+      "spread_kg": 5.0,
+      "spread_pct": 9.17,
+      "unit_raw": "PKR/100kg",
+      "fqp_raw_100kg": 5450.0
+    },
+    "arrival_quantity": null,
+    "source": "AMIS_Punjab"
+  }
+}

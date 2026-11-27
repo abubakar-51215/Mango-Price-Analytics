@@ -1,0 +1,31 @@
+=================================================================
+Apache Hive 4.0.1 Beeline Verified Query Outputs (Q4-Q6)
+JDBC: jdbc:hive2:// | Table: bigdata_project_db.mango_prices_hive
+=================================================================
+
+--- Query 4 (HiveQL Q4 -> Analytical Q1): Top 15 Punjab Mandis Ranked by Provincial Premium (15 rows saved) ---
++------------+------------+---------------+----------------+-----------------------+-------------------+
+| market     | district   | total_reports | avg_fqp_per_kg | punjab_market_mean_kg | pct_vs_punjab_avg |
++------------+------------+---------------+----------------+-----------------------+-------------------+
+| Farooqabad | Farooqabad | 182           | 224.62         | 145.15                | 54.75             |
+| Shakargarh | Shakargarh | 426           | 203.67         | 145.15                | 40.32             |
+| Narowal    | Narowal    | 571           | 200.7          | 145.15                | 38.27             |
++------------+------------+---------------+----------------+-----------------------+-------------------+
+
+--- Query 5 (HiveQL Q5 -> Analytical Q2): Harvest Season Price Comparison by Variety (23 rows saved) ---
++---------------+-----------------------------+--------------+----------------+--------+--------+
+| mango_variety | season                      | observations | avg_fqp_per_kg | min_kg | max_kg |
++---------------+-----------------------------+--------------+----------------+--------+--------+
+| Anwar Ratol   | Early Harvest (Apr-May)     | 319          | 193.84         | 52.0   | 360.5  |
+| Anwar Ratol   | Off-Season / Late (Oct-Mar) | 207          | 185.15         | 125.0  | 334.0  |
+| Anwar Ratol   | Mid-Late Harvest (Aug-Sep)  | 8527         | 164.64         | 21.0   | 400.0  |
++---------------+-----------------------------+--------------+----------------+--------+--------+
+
+--- Query 6 (HiveQL Q6 -> Analytical Q3): Top 15 Volatile Mandis by Intra-Day Spread & StdDev (15 rows saved) ---
++------------+---------------+--------------+----------------+-----------------+------------------------+----------------+
+| market     | mango_variety | observations | avg_fqp_per_kg | price_stddev_kg | avg_intraday_spread_kg | avg_spread_pct |
++------------+---------------+--------------+----------------+-----------------+------------------------+----------------+
+| Nankana    | Anwar Ratol   | 104          | 251.43         | 79.14           | 16.71                  | 6.47           |
+| Layyah     | Chaunsa       | 380          | 178.83         | 78.52           | 11.2                   | 7.35           |
+| Rawalpindi | Anwar Ratol   | 339          | 195.12         | 75.01           | 8.66                   | 5.05           |
++------------+---------------+--------------+----------------+-----------------+------------------------+----------------+

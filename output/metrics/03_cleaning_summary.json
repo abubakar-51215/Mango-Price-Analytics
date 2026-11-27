@@ -1,0 +1,88 @@
+{
+  "raw_rows": 577909,
+  "rdd_total_rows": 577909,
+  "rdd_mango_rows": 126580,
+  "duplicates_removed": 0,
+  "invalid_anomalies_removed": 187,
+  "null_arrival_qty_preserved": 513389,
+  "clean_all_rows": 577722,
+  "clean_mango_rows": 126543,
+  "unique_markets_all": 124,
+  "unique_markets_mango": 122,
+  "unique_commodities": 13,
+  "mango_varieties": [
+    "Chaunsa",
+    "Sindhri",
+    "Anwar Ratol",
+    "Dusehri",
+    "Mango Desi",
+    "Malda",
+    "Saharni"
+  ],
+  "variety_summary": [
+    {
+      "mango_variety": "Chaunsa",
+      "observations": 33081,
+      "markets": 120,
+      "avg_fqp_kg": 168.6,
+      "min_kg": 24.0,
+      "max_kg": 465.0
+    },
+    {
+      "mango_variety": "Sindhri",
+      "observations": 24358,
+      "markets": 121,
+      "avg_fqp_kg": 167.79,
+      "min_kg": 21.0,
+      "max_kg": 426.0
+    },
+    {
+      "mango_variety": "Anwar Ratol",
+      "observations": 20359,
+      "markets": 113,
+      "avg_fqp_kg": 162.35,
+      "min_kg": 17.0,
+      "max_kg": 400.0
+    },
+    {
+      "mango_variety": "Dusehri",
+      "observations": 20005,
+      "markets": 118,
+      "avg_fqp_kg": 143.04,
+      "min_kg": 35.0,
+      "max_kg": 400.0
+    },
+    {
+      "mango_variety": "Mango Desi",
+      "observations": 17851,
+      "markets": 113,
+      "avg_fqp_kg": 78.54,
+      "min_kg": 16.0,
+      "max_kg": 600.0
+    },
+    {
+      "mango_variety": "Malda",
+      "observations": 6801,
+      "markets": 70,
+      "avg_fqp_kg": 107.3,
+      "min_kg": 30.0,
+      "max_kg": 340.0
+    },
+    {
+      "mango_variety": "Saharni",
+      "observations": 4088,
+      "markets": 64,
+      "avg_fqp_kg": 112.87,
+      "min_kg": 32.0,
+      "max_kg": 275.0
+    }
+  ],
+  "canonical_mapping": {
+    "Mango(Anwer Ratol)": "Anwar Ratol",
+    "Mango(Chounsa)": "Chaunsa",
+    "Mango(Desahri)": "Dusehri"
+  },
+  "hdfs_all_parquet": "hdfs://localhost:9000/user/abubakar/bigdata_project/processed/all_commodities",
+  "hdfs_mango_parquet": "hdfs://localhost:9000/user/abubakar/bigdata_project/processed/mango_prices",
+  "hdfs_hive_flat_parquet": "hdfs://localhost:9000/user/abubakar/bigdata_project/hive_data/mango_prices_flat"
+}

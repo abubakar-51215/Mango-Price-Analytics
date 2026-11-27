@@ -1,0 +1,43 @@
+year,month,season,observations,active_markets,avg_fqp_per_kg,min_per_kg,max_per_kg
+2020,5,Early Harvest (Apr-May),8,5,107.04,52.0,155.0
+2020,6,Peak Harvest (Jun-Jul),1002,77,114.48,17.0,210.0
+2020,7,Peak Harvest (Jun-Jul),2255,90,101.51,36.0,205.0
+2020,8,Mid-Late Harvest (Aug-Sep),1993,90,110.67,35.1,199.9
+2020,9,Mid-Late Harvest (Aug-Sep),1229,84,117.91,45.0,205.0
+2020,10,Off-Season / Late (Oct-Mar),182,33,154.24,80.0,205.0
+2021,5,Early Harvest (Apr-May),1973,90,115.3,34.0,330.0
+2021,6,Peak Harvest (Jun-Jul),6046,96,90.76,16.0,230.0
+2021,7,Peak Harvest (Jun-Jul),5198,94,82.18,20.0,180.0
+2021,8,Mid-Late Harvest (Aug-Sep),2580,93,95.28,30.0,210.0
+2021,9,Mid-Late Harvest (Aug-Sep),1211,81,116.62,30.0,232.0
+2021,10,Off-Season / Late (Oct-Mar),36,14,195.09,78.0,252.0
+2022,5,Early Harvest (Apr-May),2843,109,128.4,35.0,242.0
+2022,6,Peak Harvest (Jun-Jul),7371,109,117.64,27.0,290.0
+2022,7,Peak Harvest (Jun-Jul),4996,109,121.53,28.0,250.0
+2022,8,Mid-Late Harvest (Aug-Sep),2581,104,135.24,41.0,260.0
+2022,9,Mid-Late Harvest (Aug-Sep),994,73,150.11,54.0,282.0
+2022,10,Off-Season / Late (Oct-Mar),75,10,203.88,130.0,300.0
+2023,5,Early Harvest (Apr-May),2833,98,160.13,45.0,360.5
+2023,6,Peak Harvest (Jun-Jul),6859,104,137.28,30.0,365.0
+2023,7,Peak Harvest (Jun-Jul),7914,106,119.21,40.0,600.0
+2023,8,Mid-Late Harvest (Aug-Sep),4366,103,128.63,40.0,322.0
+2023,9,Mid-Late Harvest (Aug-Sep),1928,94,164.02,50.0,365.0
+2023,10,Off-Season / Late (Oct-Mar),178,33,221.91,90.0,300.0
+2024,5,Early Harvest (Apr-May),2075,91,154.92,55.0,426.0
+2024,6,Peak Harvest (Jun-Jul),5537,101,145.4,35.0,370.0
+2024,7,Peak Harvest (Jun-Jul),8108,97,145.94,30.0,550.0
+2024,8,Mid-Late Harvest (Aug-Sep),4832,93,164.26,30.0,332.0
+2024,9,Mid-Late Harvest (Aug-Sep),2247,89,161.15,30.0,325.0
+2024,10,Off-Season / Late (Oct-Mar),616,57,166.42,86.95,270.0
+2025,5,Early Harvest (Apr-May),2395,94,182.27,64.0,462.0
+2025,6,Peak Harvest (Jun-Jul),5442,96,175.47,21.0,390.0
+2025,7,Peak Harvest (Jun-Jul),6728,95,160.9,30.0,465.0
+2025,8,Mid-Late Harvest (Aug-Sep),3435,96,182.82,50.0,410.0
+2025,9,Mid-Late Harvest (Aug-Sep),1074,72,221.25,21.0,372.0
+2025,10,Off-Season / Late (Oct-Mar),39,7,314.78,185.0,352.0
+2026,5,Early Harvest (Apr-May),2139,88,204.02,75.0,400.0
+2026,6,Peak Harvest (Jun-Jul),6442,91,184.06,43.0,400.0
+2026,7,Peak Harvest (Jun-Jul),5240,88,202.19,50.0,400.0
+2026,8,Mid-Late Harvest (Aug-Sep),2443,74,236.89,50.0,382.0
+2026,9,Mid-Late Harvest (Aug-Sep),885,51,260.92,50.0,410.0
+2026,10,Off-Season / Late (Oct-Mar),215,20,319.54,230.0,380.0
