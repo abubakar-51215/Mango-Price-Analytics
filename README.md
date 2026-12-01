@@ -82,7 +82,7 @@ This project builds that pipeline end to end: **577,909 genuine AMIS records** (
 ## Project Structure
 
 ```text
-MangoMandi/
+Mango-Price-Analytics/
 ├── README.md
 ├── LICENSE                          # MIT
 ├── SECURITY.md
