@@ -1,4 +1,4 @@
-# 🥭 MangoMandi — Pakistan Mango Mandi Analytics & Live Monitor
+# 🥭 Mango Price Analytics — Pakistan Mango Mandi Analytics & Live Monitor
 
 **CS-323 / CS323L Big Data Analytics — End-to-End Semester Project**
 **Track:** Custom Approved Track — Agricultural Wholesale Market Analytics (AMIS Punjab)
@@ -13,7 +13,7 @@
 [![Hadoop](https://img.shields.io/badge/Hadoop%20HDFS-3.4.2-yellow?logo=apachehadoop)](https://hadoop.apache.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> **Live dashboard:** 🚀 [https://mangomandi.vercel.app](https://mangomandi.vercel.app) — the Pro dashboard (`dashboard/Mango_Mandi_Dashboard-Pro.html`, also served as `index.html`): Day/Night theme, English/Urdu, fully offline, hand-drawn SVG charts, no external requests.
+> **Live dashboard:** 🚀 [https://mango-price-analytics.vercel.app](https://mango-price-analytics.vercel.app) — the Pro dashboard (`dashboard/Mango_Mandi_Dashboard-Pro.html`, also served as `index.html`): Day/Night theme, English/Urdu, fully offline, hand-drawn SVG charts, no external requests.
 
 ![Dashboard preview](screenshots/14_dashboard_preview.png)
 

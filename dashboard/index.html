@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Mango Mandi Pro dashboard (CS-323 / CS323L Big Data Analytics, Air University Multan).
+  Mango Price Analytics Pro dashboard (CS-323 / CS323L Big Data Analytics, Air University Multan).
   One self-contained file: inline CSS, inline vanilla JS, hand-drawn SVG charts, no external requests.
   Data: an embedded copy of output/dashboard/dashboard_data.json lives in <script id="mm-data">.
 
@@ -16,7 +16,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FBF5E6">
-<title>Mango Mandi · Punjab mango prices (AMIS 2020–2026)</title>
+<title>Mango Price Analytics · Punjab mango prices (AMIS 2020–2026)</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 7c6 0 11 5 11 11s-5 9-11 9-11-3-11-9 5-11 11-11z' fill='%23F5A623' stroke='%2311301F' stroke-width='2'/%3E%3Cpath d='M16 7c1-3 4-5 8-4-1 3-4 5-8 4z' fill='%232F8F4E'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -400,7 +400,7 @@ footer.foot{max-width:1400px;margin:0 auto;padding:0 12px 110px;color:var(--mute
     <div class="brand">
       <div class="brand-mark" aria-hidden="true"><svg class="ico"><use href="#i-mango"/></svg></div>
       <div class="brand-txt">
-        <div class="brand-name" data-i18n="app_title">Mango Mandi</div>
+        <div class="brand-name" data-i18n="app_title">Mango Price Analytics</div>
         <div class="brand-sub" data-i18n="app_sub">Punjab mango prices · AMIS 2020–2026</div>
       </div>
     </div>
@@ -533,7 +533,7 @@ let D = JSON.parse(document.getElementById("mm-data").textContent);
 /* ======================= TRANSLATIONS (all UI text lives here) ======================= */
 const I18N = {
 en:{
- skip:"Skip to content", app_title:"Mango Mandi", app_sub:"Punjab mango prices · AMIS 2020–2026",
+ skip:"Skip to content", app_title:"Mango Price Analytics", app_sub:"Punjab mango prices · AMIS 2020–2026",
  day:"Day", night:"Night", day_sr:"Day mode", night_sr:"Night mode", theme_group:"Day or night mode",
  filters:"Filters", filters_sr:"Open filters", reset:"Reset filters", done:"Show results", close:"Close", details:"Details",
  nav_aria:"Main sections", nav_live:"Live", nav_prices:"Prices", nav_smart:"Smart analysis", nav_data:"Data & system",
