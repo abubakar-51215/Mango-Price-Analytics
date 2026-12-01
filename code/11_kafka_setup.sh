@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -e
-source ~/BigDataProject/code/env.sh
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$SCRIPT_DIR/env.sh"
 KRAFT_CFG="$KAFKA_HOME/config/kraft/server-bigdata.properties"
 KRAFT_DATA="$HOME/tools/kafka_kraft_data"
 mkdir -p "$KRAFT_DATA"

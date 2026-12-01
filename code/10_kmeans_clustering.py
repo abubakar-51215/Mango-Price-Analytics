@@ -16,7 +16,7 @@ from pyspark.sql import SparkSession, functions as F
 
 
 def main():
-    user = os.environ.get("USER", "abubakar")
+    user = os.environ.get("USER", "ubuntu")
     hdfs_base = f"hdfs://localhost:9000/user/{user}/bigdata_project"
     project_root = Path(__file__).resolve().parent.parent
     model_dir = project_root / "models" / "kmeans_mandi_clusters"

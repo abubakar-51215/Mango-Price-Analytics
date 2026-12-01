@@ -17,7 +17,7 @@ from pyspark.sql import SparkSession, functions as F, types as T
 
 
 def main():
-    user = os.environ.get("USER", "abubakar")
+    user = os.environ.get("USER", "ubuntu")
     hdfs_base = f"hdfs://localhost:9000/user/{user}/bigdata_project"
     raw_hdfs = f"{hdfs_base}/raw/amis_punjab_raw.csv"
     all_out = f"{hdfs_base}/processed/all_commodities"

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Stage 8: Interactive Streamlit + Plotly Dashboard — Pakistan Mango Mandi Analytics & Live Monitor
+Stage 8: Interactive Streamlit + Plotly Dashboard — Pakistan Mango Price Analytics & Live Monitor
 Features:
   - Option 1 Live-First Layout: Live Mandi Monitor & Add Live Auction at very top, Historical Analytics underneath
   - Centralized Global Filters (City/Market, Mango Variety, Year, Month) directly below title
@@ -26,7 +26,7 @@ import requests
 import streamlit as st
 
 st.set_page_config(
-    page_title="Pakistan Mango Mandi Analytics & Live Monitor",
+    page_title="Pakistan Mango Price Analytics & Live Monitor",
     page_icon="🥭",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -477,8 +477,8 @@ def main():
             <div class="pm-brand">
                 <div class="pm-logo">M</div>
                 <div>
-                    <div class="pm-title">PAKISTAN MANGO MANDI ANALYTICS &amp; LIVE MONITOR</div>
-                    <div class="pm-subtitle">Live Punjab Mango Mandi Monitor · Dual-Topic Kafka Streaming · 7-Year Official AMIS Historical Analytics</div>
+                    <div class="pm-title">PAKISTAN MANGO PRICE ANALYTICS &amp; LIVE MONITOR</div>
+                    <div class="pm-subtitle">Live Punjab Mango Price Analytics Monitor · Dual-Topic Kafka Streaming · 7-Year Official AMIS Historical Analytics</div>
                 </div>
             </div>
             <div class="pm-slice">{slice_desc}</div>

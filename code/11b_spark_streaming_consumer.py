@@ -23,7 +23,7 @@ def main():
     parser.add_argument("--mode", choices=["batch_verify", "continuous"], default="batch_verify")
     args = parser.parse_args()
 
-    user = os.environ.get("USER", "abubakar")
+    user = os.environ.get("USER", "ubuntu")
     hdfs_base = f"hdfs://localhost:9000/user/{user}/bigdata_project"
     stream_hdfs_out = f"{hdfs_base}/streaming/events"
     ckpt_hdfs = f"{hdfs_base}/streaming/checkpoints"

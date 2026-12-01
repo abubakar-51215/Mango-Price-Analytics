@@ -168,7 +168,7 @@ def main():
         sp.set_linewidth(1.5)
     ax_hdr.set_xticks([])
     ax_hdr.set_yticks([])
-    ax_hdr.text(0.015, 0.65, "PAKISTAN MANGO MANDI ANALYTICS & LIVE MONITOR", fontsize=16.5, fontweight="bold", color="#F8FAFC")
+    ax_hdr.text(0.015, 0.65, "PAKISTAN MANGO PRICE ANALYTICS & LIVE MONITOR", fontsize=16.5, fontweight="bold", color="#F8FAFC")
     ax_hdr.text(
         0.015, 0.20,
         f"Raw AMIS: {audit['total_rows']:,} rows ({audit['file_size_mb']} MB)  |  Clean Mango: {cleaning['clean_mango_rows']:,} ({cleaning['unique_markets_mango']} Mandis, {len(df_var)} Varieties)  |  LR R²: {lr_m['r2']:.3f}  |  K-Means Test Sil: {km_test_sil:.3f} (Full {km_full_sil:.3f})  |  Kafka Streaming Active",
@@ -305,7 +305,7 @@ def main():
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pakistan Mango Mandi Analytics &amp; Live Monitor</title>
+<title>Pakistan Mango Price Analytics &amp; Live Monitor</title>
 <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
 <style>
   :root {{
@@ -419,8 +419,8 @@ def main():
     <button class="btn-mode" onclick="toggleSidebar()" id="sbToggleBtn" title="Show or hide global filter sidebar">&#9776; Filters</button>
     <div class="logo-box">M</div>
     <div>
-      <h1 class="brand-title">PAKISTAN MANGO MANDI ANALYTICS &amp; LIVE MONITOR</h1>
-      <p class="brand-desc">Live Punjab Mango Mandi Monitor, Dual-Topic Kafka Streaming &amp; 7-Year AMIS Historical Analytics ({cleaning['clean_mango_rows']:,} Mango / {audit['total_rows']:,} Raw Rows)</p>
+      <h1 class="brand-title">PAKISTAN MANGO PRICE ANALYTICS &amp; LIVE MONITOR</h1>
+      <p class="brand-desc">Live Punjab Mango Price Analytics Monitor, Dual-Topic Kafka Streaming &amp; 7-Year AMIS Historical Analytics ({cleaning['clean_mango_rows']:,} Mango / {audit['total_rows']:,} Raw Rows)</p>
     </div>
   </div>
   <div class="top-actions">

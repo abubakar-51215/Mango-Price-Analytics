@@ -6,6 +6,7 @@
 - **Project Display Title:** `Big Data Project` (Submission ID: `CS323L_Project_Group_233534`)
 - **Primary Analytical Focus:** Official Pakistani Mango Varieties (`Chaunsa`, `Anwar Ratol`, `Sindhri`, `Dusehri`, `Mango Desi`, `Malda`, `Saharni`) across Punjab mandis.
 - **Big Data Scale Rationale:** Because Mangoes are seasonal (May–October) in Pakistan, exactly **6 genuine year-round AMIS Punjab crops** (`Tomato`, `Onion`, `Brinjal`, `Green Chilli`, `Cabbage`, `Cauliflower`) are retained alongside the 7 Mango commodities in the raw lake (`577,909` raw rows / `72.61 MB`) and Stage 6(a) multi-commodity model to surpass `500,000` genuine official rows with zero synthetic duplication.
+- **Big Data 5Vs Summary:** **Volume** (`577,909` rows, `72.61 MB`), **Velocity** (daily bulletins + Kafka KRaft dual-topic streaming), **Variety** (`13` crops, `7` Mango varieties, CSV/Parquet/MongoDB JSON), **Veracity** (`187` typos removed, `513,389` `NULL` quantities preserved, `PKR/100kg` to `PKR/kg`), **Value** (cross-mandi price discovery, seasonal planning, volatility & MLlib forecasting).
 
 ## 2. Official AMIS Punjab Schema & Data Quality Decisions
 - **Source Portal:** Agriculture Marketing Information Service, Punjab (`http://www.amis.pk`)
