@@ -1,6 +1,7 @@
 # 🥭 MangoMandi — Pakistan Mango Mandi Analytics & Live Monitor
 
 **CS-323 / CS323L Big Data Analytics — End-to-End Semester Project**
+**Track:** Custom Approved Track — Agricultural Wholesale Market Analytics (AMIS Punjab)
 **Topic:** Pakistan Official Wholesale Agricultural Market Analytics & Live Price Streaming (AMIS Punjab — Primary Focus: Mango Varieties)
 
 [![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python)](https://www.python.org/)
@@ -27,6 +28,14 @@
 Agricultural wholesalers, orchard growers, and mandi traders across Punjab rely on fragmented daily wholesale bulletins from the Punjab Agriculture Marketing Information Service (**AMIS**, <http://www.amis.pk>), making cross-market comparison, seasonal planning, and volatility analysis difficult without a unified distributed analytics pipeline.
 
 This project builds that pipeline end to end: **577,909 genuine AMIS records** (72.61 MB) across **124 Punjab mandis** — **126,543 clean Mango rows** across **7 official varieties** and **122 mandis** (2020–2026) — ingested into HDFS, cleaned with PySpark, analysed with Spark SQL + HiveQL, modelled with Spark MLlib, stored in MongoDB, streamed through dual-topic Kafka, and presented in an interactive Streamlit + standalone HTML dashboard.
+
+**Big Data 5Vs:**
+
+- **Volume:** `577,909` genuine official AMIS Punjab rows (`72.61 MB` CSV) stored in HDFS (`126,580` Mango + `6` year-round crops to surpass `500,000` real rows without synthetic duplication).
+- **Velocity:** Daily/weekly AMIS bulletins combined with real-time Apache Kafka KRaft dual-topic streaming (`amis-official-updates` + `mango-replay-demo`) and Spark Structured Streaming.
+- **Variety:** Multi-crop records (`13` commodities, `7` Mango varieties), nested JSON/MongoDB documents, Parquet columnar tables, and `MIN_QUOTE`/`FQP_MODAL`/`MAX_QUOTE` quote states.
+- **Veracity:** Automated 6-check audit and PySpark cleaning: `187` clerical price typos removed (`184` generic + `3` Mango-only), `PKR/100kg` normalized to `PKR/kg`, and `513,389` missing arrival quantities strictly preserved as SQL `NULL`.
+- **Value:** Actionable decision intelligence for growers and mandi traders: cross-mandi price premiums, seasonal dips/peaks, volatility risk, and 2026 price forecasting.
 
 **Three core analytical questions:**
 
