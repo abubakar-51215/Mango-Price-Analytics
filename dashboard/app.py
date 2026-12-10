@@ -397,6 +397,52 @@ def apply_theme_css(t: dict):
             color: #FFFFFF !important;
             border-color: {t["primary"]} !important;
         }}
+        header[data-testid="stHeader"] {{
+            background-color: {t["bg"]} !important;
+            color: {t["text"]} !important;
+        }}
+        header[data-testid="stHeader"] * {{
+            color: {t["text"]} !important;
+        }}
+        [data-testid="stWidgetLabel"] p,
+        [data-testid="stWidgetLabel"] label,
+        .stRadio label p,
+        .stRadio div[role="radiogroup"] label span,
+        .stCheckbox label span,
+        [data-testid="stMarkdownContainer"] h1,
+        [data-testid="stMarkdownContainer"] h2,
+        [data-testid="stMarkdownContainer"] h3,
+        [data-testid="stMarkdownContainer"] h4,
+        [data-testid="stMarkdownContainer"] p,
+        [data-testid="stMarkdownContainer"] li {{
+            color: {t["text"]};
+        }}
+        [data-testid="stCaptionContainer"] p {{
+            color: {t["muted"]} !important;
+        }}
+        [data-baseweb="select"] > div,
+        [data-baseweb="input"] > div,
+        [data-baseweb="base-input"],
+        [data-testid="stNumberInputContainer"] {{
+            background-color: {t["surface"]} !important;
+            color: {t["text"]} !important;
+            border-color: {t["border"]} !important;
+        }}
+        [data-baseweb="select"] span,
+        [data-baseweb="input"] input,
+        [data-testid="stNumberInputContainer"] input {{
+            color: {t["text"]} !important;
+            -webkit-text-fill-color: {t["text"]} !important;
+        }}
+        [data-testid="stNumberInputContainer"] button {{
+            background-color: {t["surface2"]} !important;
+            color: {t["text"]} !important;
+        }}
+        button[kind="secondary"] {{
+            background-color: {t["surface2"]} !important;
+            color: {t["text"]} !important;
+            border: 1px solid {t["border"]} !important;
+        }}
         </style>
         """,
         unsafe_allow_html=True,
@@ -405,14 +451,14 @@ def apply_theme_css(t: dict):
 
 def style_fig(fig: go.Figure, t: dict, title: str = "", height: int = 410) -> go.Figure:
     fig.update_layout(
-        title=dict(text=title, font=dict(size=15, color=t["text"]), x=0.01),
+        title=dict(text=title, font=dict(size=14.5, color=t["text"]), x=0.01, y=0.97, yanchor="top"),
         paper_bgcolor=t["surface"],
         plot_bgcolor=t["surface"],
         font=dict(color=t["text"], size=12),
         colorway=t["palette"],
         height=height,
-        margin=dict(l=64, r=28, t=54, b=56),
-        legend=dict(bgcolor="rgba(0,0,0,0)", font=dict(color=t["text"], size=12), orientation="h", yanchor="bottom", y=1.05, x=0),
+        margin=dict(l=64, r=28, t=76, b=56),
+        legend=dict(bgcolor="rgba(0,0,0,0)", font=dict(color=t["text"], size=11.5), orientation="h", yanchor="bottom", y=1.01, x=0),
         xaxis=dict(gridcolor=t["grid"], zerolinecolor=t["grid"], tickfont=dict(color=t["muted"], size=12), automargin=True),
         yaxis=dict(gridcolor=t["grid"], zerolinecolor=t["grid"], tickfont=dict(color=t["muted"], size=12), automargin=True),
     )
@@ -857,7 +903,7 @@ def main():
                     cliponaxis=False,
                 ))
                 style_fig(fig_q1, t, f"Q1: Top {top_n_mkts} Highest-Priced Punjab Mandis", height=420)
-                fig_q1.update_layout(margin=dict(l=148, r=48, t=54, b=48))
+                fig_q1.update_layout(margin=dict(l=148, r=48, t=74, b=48))
                 fig_q1.update_xaxes(title_text="Average FQP (PKR / kg)", range=[0, top_mkts["avg_fqp_kg"].max() * 1.18])
                 st.plotly_chart(fig_q1, width="stretch")
                 best_m = top_mkts.iloc[-1]
@@ -931,7 +977,7 @@ def main():
                 fig_dn = px.pie(df_sea, names="season", values="observations", hole=0.52, color_discrete_sequence=t["palette"])
                 style_fig(fig_dn, t, "Q2: Harvest Season Observation Share (Donut)", height=410)
                 fig_dn.update_traces(textinfo="percent", textposition="inside", textfont_size=12.5)
-                fig_dn.update_layout(margin=dict(l=20, r=20, t=54, b=72), legend=dict(orientation="h", y=-0.16, x=0.5, xanchor="center", font=dict(color=t["text"], size=12)))
+                fig_dn.update_layout(margin=dict(l=20, r=20, t=74, b=72), legend=dict(orientation="h", y=-0.16, x=0.5, xanchor="center", font=dict(color=t["text"], size=12)))
                 st.plotly_chart(fig_dn, width="stretch")
                 top_sea = df_sea.iloc[0]
                 sea_pct = 100.0 * top_sea["observations"] / max(1, df_sea["observations"].sum())
@@ -1047,7 +1093,7 @@ def main():
                 df_fi = pd.DataFrame([{"feature": k, "importance": v} for k, v in fi.items()]).sort_values("importance")
                 fig_fi = px.bar(df_fi, x="importance", y="feature", orientation="h", color_discrete_sequence=[t["primary"]])
                 style_fig(fig_fi, t, "Random Forest Feature Importances (Backward Lag Window)", height=310)
-                fig_fi.update_layout(margin=dict(l=165, r=36, t=54, b=48))
+                fig_fi.update_layout(margin=dict(l=165, r=36, t=74, b=48))
                 st.plotly_chart(fig_fi, width="stretch")
                 st.caption("Insight (Features): Immediate previous-observation price (52.5%) and previous 7-observation rolling mean (31.6%) dominate short-term mandi price forecasting.")
 
@@ -1067,7 +1113,7 @@ def main():
                 text="total_observations",
             )
             style_fig(fig_scale, t, f"Full Official AMIS Punjab Scale ({df_comm['total_observations'].sum():,} Clean Rows)", height=470)
-            fig_scale.update_layout(margin=dict(l=148, r=48, t=54, b=48))
+            fig_scale.update_layout(margin=dict(l=148, r=48, t=74, b=48))
             fig_scale.update_traces(texttemplate="%{text:,}", textposition="outside", cliponaxis=False)
             fig_scale.update_xaxes(title_text="Genuine AMIS Observations", range=[0, df_comm["total_observations"].max() * 1.18])
             st.plotly_chart(fig_scale, width="stretch")

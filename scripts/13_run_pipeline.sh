@@ -48,8 +48,8 @@ if "__MONGO_JSON_START__" in log_txt:
     Path("output/metrics/08_mongodb_results.json").write_text(json.dumps(json.loads(raw), indent=2), encoding="utf-8")
 PYEOF
 
-spark-submit "$SCRIPT_DIR/09_supervised_regression.py" | tee "$LOGS_DIR/09_supervised_regression.log"
-spark-submit "$SCRIPT_DIR/10_kmeans_clustering.py" | tee "$LOGS_DIR/10_kmeans_clustering.log"
+spark-submit --driver-memory 4g --master "local[4]" "$SCRIPT_DIR/09_supervised_regression.py" | tee "$LOGS_DIR/09_supervised_regression.log"
+spark-submit --driver-memory 2g "$SCRIPT_DIR/10_kmeans_clustering.py" | tee "$LOGS_DIR/10_kmeans_clustering.log"
 
 bash "$SCRIPT_DIR/11_kafka_setup.sh" | tee "$LOGS_DIR/11_kafka_setup.log"
 hdfs dfs -rm -r -f "$HDFS_BASE/streaming/checkpoints" "$HDFS_BASE/streaming/events" >/dev/null 2>&1 || true
@@ -95,7 +95,12 @@ Path("logs/13_pipeline_summary.log").write_text("\n".join(lines) + "\n", encodin
 print("\n".join(lines))
 PYEOF
 
-python3 "$SCRIPT_DIR/15_capture_screenshots.py"
-python3 "$SCRIPT_DIR/14_generate_report_pdf.py"
+if python3 -c "import docx" >/dev/null 2>&1; then
+    python3 "$SCRIPT_DIR/14_generate_ieee_report.py"
+fi
+if [ ! -f "$PROJECT_ROOT/report/CS323L_Project_Group_233534.pdf" ]; then
+    python3 "$SCRIPT_DIR/14_generate_report_pdf.py"
+fi
+cp "$PROJECT_ROOT/report/CS323L_Project_Group_233534.pdf" "$PROJECT_ROOT/CS323L_Project_Group_233534.pdf"
 python3 "$SCRIPT_DIR/17_generate_notebook.py"
 python3 "$SCRIPT_DIR/16_package_submission.py"

@@ -275,12 +275,12 @@ def build():
               "Ratol\u201d), dropped 187 invalid price rows (e.g., min below Rs 5/kg or max over 5x min), and "
               "kept missing quantities as NULL. Cleaning left 577,722 rows (126,543 mango).")
     h2(doc, "B. Queries")
-    para(doc, "Q1 to Q3 ran in Spark SQL on Parquet tables, and three Hive queries via Beeline checked market "
-              "premiums, seasonal leaders and volatility, saving all outputs as CSV.")
+    para(doc, "Q1 to Q3 ran in Spark SQL on Parquet tables, and three Hive queries (Q4 to Q6) via Beeline checked "
+              "market premiums, seasonal leaders and volatility, saving all outputs as CSV.")
     h2(doc, "C. MongoDB")
-    para(doc, "Each report maps cleanly to a MongoDB document with nested location, commodity, date and price "
-              "fields and nullable quantity. Three collections (mango_prices, market_summaries and "
-              "commodity_overview) were queried with aggregation pipelines.")
+    para(doc, "MongoDB fits nested location, crop, date and price fields plus 88.8% NULL quantities without "
+              "sparse relational joins. Three collections (mango_prices, market_summaries and "
+              "commodity_overview) ran aggregation pipelines.")
     h2(doc, "D. Machine Learning")
     para(doc, "Regression predicts FQP from the prior report and the mean and spread of the previous seven "
               "reports, avoiding future leakage. Data before 22 December 2025 trained Linear Regression and a "
@@ -371,7 +371,7 @@ def build():
     para(doc, "The pipeline turns scattered daily bulletins into answers a grower or trader can use: which "
               "market pays more, when to sell and how risky a market is. In future we want to add markets "
               "from Sindh and Khyber Pakhtunkhwa and live auction feeds.")
-    para(doc, "Declaration: \u201cThis project is our own work, completed only by the student group members "
+    para(doc, "Declaration: \u201cThis project is our own work, completed only by the student / group members "
               "named above.\u201d AI coding assistance scaffolded scripts and layouts; all execution and "
               "verification were done by the team. Signed: /s/ Abubakar (233534), /s/ Ahmad Alam (233566), "
               "/s/ M Umer (233538).", size=10)
