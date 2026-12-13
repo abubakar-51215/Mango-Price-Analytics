@@ -1,7 +1,7 @@
 # 🥭 Mango Price Analytics — Pakistan Mango Mandi Analytics & Live Monitor
 
 **CS-323 / CS323L Big Data Analytics — End-to-End Semester Project**  
-**Track:** Custom Approved Track — Agricultural Wholesale Market Analytics (AMIS Punjab)  
+**Track:** Approved AMIS Mandi — Agricultural Wholesale Market Analytics (AMIS Punjab)  
 **Topic:** Pakistan Official Wholesale Agricultural Market Analytics & Live Price Streaming (AMIS Punjab — Primary Focus: Mango Varieties)
 
 [![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python)](https://www.python.org/)
@@ -14,7 +14,7 @@
 
 > **Interactive Pro Dashboard:** Live at [https://mango-price-analytics.vercel.app/#view=live](https://mango-price-analytics.vercel.app/#view=live) or open [`dashboard/Mango_Mandi_Dashboard-Pro.html`](dashboard/Mango_Mandi_Dashboard-Pro.html) directly in any browser (Day/Night theme, English/Urdu, fully offline, hand-drawn SVG charts, zero external requests), or launch the Streamlit UI via `streamlit run code/12_streamlit_dashboard.py`.
 
-![Dashboard preview](screenshots/14_dashboard_preview.png)
+![Dashboard preview](dashboard/13_dashboard.png)
 
 **University:** Air University Multan Campus — Department of Computer Science  
 **Course:** CS-323 / CS323L Big Data Analytics (BSCS-B)  
@@ -136,7 +136,6 @@ CS323L_Project_Group_233534/
 │   ├── fig1_pipeline.png
 │   ├── fig2_variety_trends.png
 │   └── fig3_ml_holdout.png
-└── screenshots/                          # 15 terminal + pipeline screenshots (01..15)
 ```
 
 > Full raw datasets (`data/raw/`) and Spark model directories (`models/`) are stored locally / in HDFS and excluded from the submission ZIP per guideline.
@@ -238,7 +237,7 @@ bash code/13_run_pipeline.sh --skip-fetch
 ## Submission Deliverables & Live Viva (GCR)
 
 For final submission on **Google Classroom (GCR)**, upload all three required files separately:
-1. **`CS323L_Project_Group_233534.zip`** — Complete code, dashboards + [`dashboard/captions.md`](dashboard/captions.md), `data_sample/` (`2.95 MB <= 5 MB`), outputs, screenshots, and report copy.
+1. **`CS323L_Project_Group_233534.zip`** — Complete code, `queries/`, dashboards + [`dashboard/captions.md`](dashboard/captions.md), `data_sample/` (`2.95 MB <= 5 MB`), verified JSON/CSV outputs, and report copy.
 2. **`CS323L_Project_Group_233534.pdf`** — Separate upload of the strict 2-page A4 report (`report/CS323L_Project_Group_233534.pdf`).
 3. **`CS323L_Project_Group_233534.mp4`** — Separate screen-recorded explanation video (maximum **5 minutes**) where **every group member** (`Abubakar`, `Ahmad Alam`, `M Umer`) narrates their declared stages live.
 
@@ -246,14 +245,11 @@ For final submission on **Google Classroom (GCR)**, upload all three required fi
 
 ---
 
-## Screenshots
+## Verified Dashboard & Execution Evidence
 
-| | |
-|---|---|
-| ![Dataset audit](screenshots/02_amis_dataset_audit.png) | ![Spark SQL](screenshots/07_spark_sql_q1_q3.png) |
-| ![Hive queries](screenshots/08_hive_q4_q6.png) | ![Kafka producer](screenshots/12_kafka_kraft_and_producer.png) |
+![Executive 6-Panel Dashboard](dashboard/13_dashboard.png)
 
-All 15 pipeline screenshots are in [`screenshots/`](screenshots/).
+All stage execution evidence is saved directly from live WSL runs under [`output/metrics/`](output/metrics/) (including HDFS block/fsck verification in `02_hdfs_evidence.json`), [`output/sql_results/`](output/sql_results/), and [`output/streaming/`](output/streaming/).
 
 ---
 
@@ -262,9 +258,9 @@ All 15 pipeline screenshots are in [`screenshots/`](screenshots/).
 - Punjab wholesale rates on AMIS are reported in **PKR / 100 kg**; Spark converts to PKR/kg only when `unit == 'PKR/100kg'`.
 - Unreported arrival `Quantity` (`"-"`, 513,389 rows) is preserved as SQL `NULL`, never coerced to `0`.
 - 187 clerical typos rejected (184 generic + 3 Mango-only) → 577,722 clean rows.
-- Live WSL runs use `/user/$USER/bigdata_project`; terminal screenshots sanitise usernames to `/user/ubuntu`.
+- Live WSL runs use `/user/$USER/bigdata_project` (e.g., `/user/abubakar/bigdata_project`).
 - Full audit trail: [`problem_notes.md`](problem_notes.md), [`output/metrics/`](output/metrics/).
 
 ## Academic Integrity & AI Assistance Disclosure
 
-All quantitative outputs, HDFS block evidence, Spark SQL/HiveQL query CSVs, MongoDB aggregations, MLlib metrics, dual-topic Kafka streaming persistence, and terminal screenshots are produced from genuine pipeline execution on official AMIS Punjab records (<http://www.amis.pk>). AI coding assistance was used to scaffold Python/PySpark/ReportLab scripts and dashboard styling; the team reviewed, adapted, executed, and verified every stage locally on WSL Ubuntu. Submitted for academic evaluation in CS-323 / CS323L at Air University Multan Campus.
+All quantitative outputs, HDFS block evidence, Spark SQL/HiveQL query CSVs, MongoDB aggregations, MLlib metrics, and dual-topic Kafka streaming persistence are produced from genuine pipeline execution on official AMIS Punjab records (<http://www.amis.pk>). Note: `code/00_CS323L_End_to_End_Pipeline.ipynb` bundles the exact runnable stage commands with captured execution logs (cells display `[ ]` rather than live Jupyter kernel execution numbers); the full pipeline runs live via `bash code/13_run_pipeline.sh --skip-fetch`. AI coding assistants (**Claude** and **Gemini**) were used to scaffold pipeline scripts, dashboard layouts, and report formatting; the team reviewed, adapted, executed, and verified every stage locally on WSL Ubuntu. Submitted for academic evaluation in CS-323 / CS323L at Air University Multan Campus.

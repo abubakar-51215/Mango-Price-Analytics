@@ -20,7 +20,7 @@
   - Generic union (`184` clerical typos) + `3` extra Mango-specific rows (`Mango min_price < 1500` not caught by `<500`; total Mango `<1500` = `24`) = **`187` total rejected rows** → `577,722` clean all-crop rows (`126,543` Mango rows across `122` mandis).
 - **Missing Arrival Quantity Rule:** Unreported `Quantity` (`"-"`) in AMIS tables (`513,389` rows) is strictly preserved as SQL `NULL` (never coerced to `0`).
 - **Rolling Window Terminology:** In `code/09_supervised_regression.py`, `rowsBetween(-7, -1)` computes the rolling mean/std over the **previous 7 trading observations** per `(market, commodity_id)` (not fixed calendar days, since markets report on active trading days).
-- **Username & Path Sanitation:** Live cluster runs execute under local WSL user paths (e.g., `/user/abubakar/bigdata_project`), whereas anonymized terminal screenshots (`screenshots/01..15`) sanitize local usernames to `/user/ubuntu`.
+- **Cluster Execution Paths:** All live WSL runs execute under the local user HDFS namespace (`/user/$USER/bigdata_project`, e.g., `/user/abubakar/bigdata_project`).
 
 ## 3. Dual-Topic Kafka Streaming & Live Modes (Stage 7)
 1. **`amis-official-updates` (`AMIS_OFFICIAL_POLL` & `MANUAL_OBSERVED_AUCTION`):** Live `amis.pk` polling uses SHA-256 deduplication fingerprints (`output/streaming/amis_seen_fingerprints.json`) so repeated polls only publish new/changed rates, and accurately reports `NO_NEW_OFFICIAL_MANGO_REPORT` off-season while keeping the latest historical Mango rate (`2026-10-20`) visible. Manual auction entries from Streamlit publish strictly to this Kafka topic and pass through Spark Structured Streaming (`code/11b_spark_streaming_consumer.py`) to HDFS Parquet + MongoDB.

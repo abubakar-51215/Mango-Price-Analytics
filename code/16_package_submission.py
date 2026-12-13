@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-# Stage 9: Clean Final Submission Packager
-# - Builds CS323L_Project_Group_233534.zip excluding raw full dataset, models, and __pycache__/*.pyc
-# - Includes queries/ so Stage 4(a) Spark SQL (04_spark_sql_analysis.py) runs out-of-the-box when unzipped
-# - Verifies data_sample <= 5.0 MB and strict 2-page PDF existence
+"""
+Stage 9: Clean Final Submission Packager
+- Builds CS323L_Project_Group_233534.zip excluding raw full dataset, models, and __pycache__/*.pyc
+- Includes queries/ so Stage 4(a) Spark SQL (04_spark_sql_analysis.py) runs out-of-the-box when unzipped
+- Verifies data_sample <= 5.0 MB and strict 2-page PDF existence
+"""
 import os
 import zipfile
 from pathlib import Path
@@ -12,7 +14,7 @@ def main():
     project_root = Path(__file__).resolve().parent.parent
     zip_path = project_root / "CS323L_Project_Group_233534.zip"
     include_files = ["README.md", "problem_notes.md", "requirements.txt"]
-    include_dirs = ["code", "queries", "dashboard", "data_sample", "output", "screenshots", "report"]
+    include_dirs = ["code", "queries", "dashboard", "data_sample", "output", "report"]
     exclude_names = {"index.html", "vercel.json", "app.py", "interactive_dashboard.html"}
 
     sample_file = project_root / "data_sample" / "amis_punjab_sample.csv"
@@ -51,7 +53,7 @@ def main():
     print(f"Final ZIP Archive : {zip_path.name} ({zip_mb:.2f} MB)")
     print("2-Page PDF Report : CS323L_Project_Group_233534.pdf")
     print(f"Sample CSV Size   : {sample_mb:.2f} MB (Strictly <= 5.00 MB)")
-    print("Included Folders  : code/, queries/, dashboard/, data_sample/, output/, screenshots/, report/")
+    print("Included Folders  : code/, queries/, dashboard/, data_sample/, output/, report/")
     print("Excluded          : Full raw CSVs, models/, __pycache__/*.pyc")
     print("=================================================================")
 
