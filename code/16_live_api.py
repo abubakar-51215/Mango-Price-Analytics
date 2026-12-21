@@ -131,6 +131,17 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
 
     def do_GET(self):
+        if self.path.split("?")[0].split("#")[0] in ("/", "/index.html"):
+            # Same dashboard as Vercel, served from this laptop: no browser
+            # local-network permission needed, entries go straight to Kafka.
+            body = (PROJECT_ROOT / "dashboard" / "index.html").read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
         if self.path.startswith("/api/health"):
             self._json(200, {"ok": True, "kafka": kafka_up(), "topic": producer.TOPIC_OFFICIAL})
         else:

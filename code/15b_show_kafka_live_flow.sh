@@ -121,3 +121,9 @@ db.market_summaries.find({live_updated_at: {\$exists: true}},
     print('  ' + d.live_updated_at + ' | ' + String(d.market).padEnd(14) + ' | records ' + d.total_mango_obs + ' | avg Rs ' + d.overall_avg_fqp_kg +
           ' | last Rs ' + d.live_last_rate_kg + ' | highest Rs ' + d.live_highest_rate_kg + ' | live updates merged ' + d.live_events_merged));
 "
+
+echo ""
+echo "================================================================="
+echo " LIVE SCREEN ON THIS LAPTOP: http://localhost:8502"
+echo " (entries made there go straight to Kafka -> Spark -> HDFS + MongoDB)"
+echo "================================================================="
