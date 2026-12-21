@@ -45,6 +45,34 @@ _spec.loader.exec_module(producer)
 
 _lock = threading.Lock()
 
+JSON_OUT = PROJECT_ROOT / "output" / "streaming" / "live_updates.json"
+
+
+def _write_live_json_forever():
+    """Keep output/streaming/live_updates.json equal to MongoDB live_price_events (newest first).
+
+    Refreshed every 3 seconds, and only rewritten when something changed.
+    """
+    import time
+    last = None
+    while True:
+        try:
+            from pymongo import MongoClient
+            cli = MongoClient("mongodb://127.0.0.1:27017", serverSelectionTimeoutMS=2000)
+            docs = list(cli["bigdata_project"]["live_price_events"].find(
+                {"kafka_topic": producer.TOPIC_OFFICIAL}, {"_id": 0}).sort("local_time_pkt", -1))
+            cli.close()
+            text = json.dumps({"topic": producer.TOPIC_OFFICIAL, "database": "bigdata_project.live_price_events",
+                               "count": len(docs), "updates": docs}, indent=2, default=str, ensure_ascii=False)
+            if text != last:
+                tmp = JSON_OUT.with_suffix(".tmp")
+                tmp.write_text(text, encoding="utf-8")
+                tmp.replace(JSON_OUT)
+                last = text
+        except Exception:
+            pass
+        time.sleep(3)
+
 
 def _sent_ids() -> dict:
     out = {}
@@ -168,4 +196,5 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     print(f"Live Broker API on http://localhost:{PORT}  (Vercel page -> Kafka '{producer.TOPIC_OFFICIAL}')", flush=True)
+    threading.Thread(target=_write_live_json_forever, daemon=True).start()
     ThreadingHTTPServer((HOST, PORT), Handler).serve_forever()
