@@ -61,6 +61,7 @@ spark-submit --packages org.apache.spark:spark-sql-kafka-0-10_2.13:4.0.1 "$SCRIP
 python3 "$SCRIPT_DIR/11c_export_dashboard_data.py"
 python3 "$SCRIPT_DIR/12b_generate_visuals.py"
 cp "$SCRIPT_DIR/12_streamlit_dashboard.py" "$PROJECT_ROOT/dashboard/app.py"
+bash "$SCRIPT_DIR/15_start_live_system.sh" --services-only || true
 
 python3 - << 'PYEOF'
 import json

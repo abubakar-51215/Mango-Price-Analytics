@@ -40,5 +40,9 @@ ensure_kafka
 for T in amis-official-updates mango-replay-demo mandi-price-events; do
     "$KAFKA_HOME/bin/kafka-topics.sh" --bootstrap-server 127.0.0.1:9092 --create --if-not-exists --topic "$T" --partitions 3 --replication-factor 1
 done
+# Live broker updates are the permanent record: never let Kafka delete them (default is 7 days).
+# 13_run_pipeline.sh clears MongoDB/HDFS streaming data and rebuilds it from this topic, so it must keep everything.
+"$KAFKA_HOME/bin/kafka-configs.sh" --bootstrap-server 127.0.0.1:9092 --alter \
+    --entity-type topics --entity-name amis-official-updates --add-config retention.ms=-1
 "$KAFKA_HOME/bin/kafka-topics.sh" --bootstrap-server 127.0.0.1:9092 --describe --topic amis-official-updates
 "$KAFKA_HOME/bin/kafka-topics.sh" --bootstrap-server 127.0.0.1:9092 --describe --topic mango-replay-demo

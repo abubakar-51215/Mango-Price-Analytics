@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """
-Stage 7 (Part 1): Apache Kafka Producer for Genuine Wholesale Mandi Price Events
-Supports 3 strictly labeled operational modes (zero fabricated market claims):
+Stage 7 (Part 1): Apache Kafka Producer for Genuine Wholesale Mandi & Broker Price Events
+Supports 3 strictly labeled operational modes (year-round, 24/7):
   1. replay    -> AMIS_DAILY_REPLAY: Replays genuine cleaned AMIS Punjab Mango observations
-                  (optionally emitting genuine Min -> FQP -> Max intra-day progression ticks).
-  2. manual    -> MANUAL_OBSERVED_AUCTION: Publishes a real observed completed auction lot
-                  entered via CLI or the Streamlit Live Auction Entry form.
-  3. amis_live -> AMIS_OFFICIAL_POLL: Fetches current published rates live from amis.pk.
+                  to topic 'mango-replay-demo'.
+  2. manual    -> MANUAL_OBSERVED_AUCTION: Publishes a real broker / mandi observed rate or auction lot
+                  (via CLI or Streamlit Live Broker Entry) to topic 'amis-official-updates'.
+  3. amis_live -> AMIS_OFFICIAL_POLL: Fetches current published rates live from amis.pk
+                  and publishes deduplicated updates to topic 'amis-official-updates'.
 """
 import argparse
 import csv
@@ -24,6 +25,71 @@ from kafka import KafkaProducer
 TOPIC_OFFICIAL = "amis-official-updates"
 TOPIC_REPLAY = "mango-replay-demo"
 BOOTSTRAP = "127.0.0.1:9092"
+
+MARKET_ALIASES = {
+    "ahmadpur": "AhmadPurEast",
+    "ahmad pur": "AhmadPurEast",
+    "ahmadpur east": "AhmadPurEast",
+    "ahmad pur east": "AhmadPurEast",
+    "ahmedpur": "AhmadPurEast",
+    "ahmedpur east": "AhmadPurEast",
+    "ahmadpureast": "AhmadPurEast",
+    "bahawalpur": "BahawalPur",
+    "bahawal pur": "BahawalPur",
+    "rahim yar khan": "RahimYarKhan",
+    "rahimyarkhan": "RahimYarKhan",
+    "ryk": "RahimYarKhan",
+    "multan": "Multan",
+    "lahore": "Lahore",
+    "faisalabad": "Faisalabad",
+    "rawalpindi": "Rawalpindi",
+    "sargodha": "Sargodha",
+    "khanpur": "Khanpur",
+    "muzaffargarh": "Muzaffargarh",
+    "dera ghazi khan": "DeraGhaziKhan",
+    "dg khan": "DeraGhaziKhan",
+    "sahiwal": "Sahiwal",
+    "gujranwala": "Gujranwala",
+    "sialkot": "Sialkot",
+    "liaqatpur": "LiaqatPur",
+    "liaqat pur": "LiaqatPur",
+    "jalalpur pirwala": "jalalpurpirwala",
+    "shujabad": "Shujabad",
+}
+
+
+def resolve_market_name(raw_market: str, project_root: Path | None = None) -> str:
+    cleaned = (raw_market or "Multan").strip()
+    key = re.sub(r"\s+", " ", cleaned).lower()
+    if key in MARKET_ALIASES:
+        return MARKET_ALIASES[key]
+    compact = re.sub(r"[^a-z0-9]", "", key)
+    if compact in MARKET_ALIASES:
+        return MARKET_ALIASES[compact]
+    if project_root is not None:
+        csv_p = project_root / "data" / "processed" / "mango_cleaned.csv"
+        if csv_p.exists():
+            try:
+                with csv_p.open("r", encoding="utf-8") as f:
+                    for row in csv.DictReader(f):
+                        m = row.get("market", "")
+                        if re.sub(r"[^a-z0-9]", "", m.lower()) == compact:
+                            return m
+            except Exception:
+                pass
+    return cleaned
+
+
+def classify_season_year_round(month_num: int) -> str:
+    if month_num in (4, 5):
+        return "Early Season (Apr-May)"
+    if month_num in (6, 7):
+        return "Peak Harvest (Jun-Jul)"
+    if month_num == 8:
+        return "Mid-Late Season (Aug)"
+    if month_num in (9, 10):
+        return "Late Season (Sep-Oct)"
+    return "Off-Season / Live Trade (Nov-Mar)"
 
 
 def _project_root() -> Path:
@@ -62,37 +128,77 @@ def publish_auction_event(
     variety: str,
     grade: str,
     quantity_kg: float,
-    sold_price_pkr: float,
+    sold_price_pkr: float | None = None,
+    rate_per_kg: float | None = None,
+    min_rate_kg: float | None = None,
+    max_rate_kg: float | None = None,
+    broker_tag: str = "Authorized_Mandi_Broker",
     province: str = "Punjab",
     bootstrap_servers: str = BOOTSTRAP,
     topic: str = TOPIC_OFFICIAL,
+    event_id: str | None = None,
+    local_time: str | None = None,
+    source: str = "Broker_Live_Mandi_Update",
 ) -> dict:
-    """Publish a single MANUAL_OBSERVED_AUCTION event to Kafka & return payload."""
-    price_per_kg = round(float(sold_price_pkr) / max(0.01, float(quantity_kg)), 2)
-    now_iso = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    today_iso = dt.datetime.now().strftime("%Y-%m-%d")
+    """Publish a live Broker / Mandi rate update to Kafka topic 'amis-official-updates' (works year-round).
+
+    event_id / local_time are only passed when importing entries made earlier (e.g. on the Vercel page),
+    so the original entry time and id are kept.
+    """
+    canon_mkt = resolve_market_name(market, _project_root())
+    qty = max(0.01, float(quantity_kg))
+    if rate_per_kg is not None and rate_per_kg > 0:
+        price_per_kg = round(float(rate_per_kg), 2)
+        total_pkr = round(price_per_kg * qty, 2)
+    else:
+        total_pkr = round(float(sold_price_pkr or 0.0), 2)
+        price_per_kg = round(total_pkr / qty, 2)
+
+    lo_kg = round(float(min_rate_kg), 2) if (min_rate_kg is not None and min_rate_kg > 0) else price_per_kg
+    hi_kg = round(float(max_rate_kg), 2) if (max_rate_kg is not None and max_rate_kg > 0) else price_per_kg
+    if lo_kg > price_per_kg:
+        lo_kg = price_per_kg
+    if hi_kg < price_per_kg:
+        hi_kg = price_per_kg
+
+    now_local = dt.datetime.now()
+    if local_time:
+        try:
+            now_local = dt.datetime.strptime(local_time[:19], "%Y-%m-%d %H:%M:%S")
+        except ValueError:
+            pass
+    now_iso = now_local.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    today_iso = now_local.strftime("%Y-%m-%d")
+    local_time_str = now_local.strftime("%Y-%m-%d %H:%M:%S")
+
     event = {
-        "event_id": f"AUC-{uuid.uuid4().hex[:10].upper()}",
+        "event_id": event_id or f"AUC-{uuid.uuid4().hex[:10].upper()}",
         "source_mode": "MANUAL_OBSERVED_AUCTION",
-        "source": "Multan_Mandi_Observed_Entry",
+        "source": source,
+        "broker_tag": broker_tag,
         "source_date": today_iso,
+        "local_time_pkt": local_time_str,
         "stream_timestamp": now_iso,
         "province": province,
-        "market": market,
+        "market": canon_mkt,
         "commodity": "Mango",
         "variety": variety,
         "grade": grade,
-        "min_price_per_kg": price_per_kg,
-        "max_price_per_kg": price_per_kg,
+        "min_price_per_kg": lo_kg,
+        "max_price_per_kg": hi_kg,
         "price_per_kg": price_per_kg,
-        "quantity_kg": round(float(quantity_kg), 2),
-        "sold_price_pkr": round(float(sold_price_pkr), 2),
+        "quantity_kg": round(qty, 2),
+        "sold_price_pkr": total_pkr,
         "unit": "PKR/kg",
     }
     prod = get_producer(bootstrap_servers)
-    prod.send(topic, value=event)
+    fut = prod.send(topic, value=event)
+    rec = fut.get(timeout=8)
     prod.flush()
     prod.close()
+    event["kafka_topic"] = rec.topic
+    event["kafka_partition"] = rec.partition
+    event["kafka_offset"] = rec.offset
     return event
 
 
@@ -106,7 +212,6 @@ def run_replay(csv_path: Path, limit: int, interval: float, intraday_ticks: bool
                 continue
             events.append(row)
 
-    # Sort chronologically and focus on recent seasons for replay demo
     events.sort(key=lambda r: (r["date"], r["market"], r["mango_variety"]))
     if limit > 0 and len(events) > limit:
         events = events[-limit:]
@@ -118,14 +223,16 @@ def run_replay(csv_path: Path, limit: int, interval: float, intraday_ticks: bool
         fqp_kg = float(row["fqp_per_kg"])
         qty = None if not row.get("arrival_quantity") else float(row["arrival_quantity"])
 
-        # Emit genuine AMIS Min -> FQP -> Max quote states (3 states per daily report)
         ticks = [("MIN_QUOTE", min_kg), ("FQP_MODAL", fqp_kg), ("MAX_QUOTE", max_kg)] if intraday_ticks else [("FQP_MODAL", fqp_kg)]
         for grade_tag, px in ticks:
+            now_local = dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
             ev = {
                 "event_id": f"AMIS-{row['date'].replace('-', '')}-{idx:05d}-{grade_tag[:3]}",
                 "source_mode": "AMIS_DAILY_REPLAY",
                 "source": "AMIS_Punjab",
+                "broker_tag": "AMIS_Historical_Replay",
                 "source_date": row["date"],
+                "local_time_pkt": now_local,
                 "stream_timestamp": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 "province": row.get("province", "Punjab"),
                 "market": row["market"],
@@ -152,7 +259,7 @@ def run_replay(csv_path: Path, limit: int, interval: float, intraday_ticks: bool
 
 
 def poll_amis_official(commodity_id: int = 48, commodity_label: str = "Mango(Chounsa)", publish_kafka: bool = True) -> dict:
-    """Live official AMIS Punjab poll with fingerprint deduplication and off-season status reporting."""
+    """Live official AMIS Punjab poll with fingerprint deduplication and year-round status reporting."""
     import hashlib
     project_root = _project_root()
     stream_dir = project_root / "output" / "streaming"
@@ -186,7 +293,7 @@ def poll_amis_official(commodity_id: int = 48, commodity_label: str = "Mango(Cho
             if len(tds) < 6:
                 continue
             cells = [html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", td).replace("&nbsp;", " "))).strip() for td in tds]
-            market = re.sub(r"^\d+\s+", "", cells[0]).strip()
+            market = resolve_market_name(re.sub(r"^\d+\s+", "", cells[0]).strip(), project_root)
             if cells[4] in ("", "-", "0"):
                 continue
             try:
@@ -196,6 +303,8 @@ def poll_amis_official(commodity_id: int = 48, commodity_label: str = "Mango(Cho
             except ValueError:
                 continue
             var_nm = commodity_label.replace("Mango(", "").replace(")", "")
+            if var_nm.lower() == "chounsa":
+                var_nm = "Chaunsa"
             fp_src = f"{obs_date}|{market}|{var_nm}|{fqp_kg:.2f}|{min_kg:.2f}|{max_kg:.2f}"
             fp = hashlib.sha256(fp_src.encode("utf-8")).hexdigest()[:24]
             ev = {
@@ -203,7 +312,9 @@ def poll_amis_official(commodity_id: int = 48, commodity_label: str = "Mango(Cho
                 "fingerprint": fp,
                 "source_mode": "AMIS_OFFICIAL_POLL",
                 "source": "AMIS_Punjab_Live",
+                "broker_tag": "AMIS_Official_Portal",
                 "source_date": obs_date,
+                "local_time_pkt": now_str,
                 "stream_timestamp": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 "province": "Punjab",
                 "market": market,
@@ -258,10 +369,54 @@ def poll_amis_official(commodity_id: int = 48, commodity_label: str = "Mango(Cho
     return status_payload
 
 
+def import_browser_entries(json_path: Path, project_root: Path) -> int:
+    """Publish entries made on the Vercel page (saved in the browser) to Kafka 'amis-official-updates'.
+
+    The Vercel page has no server, so its entries stay in the browser. Its button
+    'Download entries for Kafka' saves them as JSON; this sends each one to Kafka once,
+    keeping the original event_id and time. Already imported ids are skipped.
+    """
+    if not json_path.is_file():
+        raise SystemExit(f"File not found: {json_path}")
+    raw = json.loads(json_path.read_text(encoding="utf-8"))
+    entries = raw.get("entries", raw) if isinstance(raw, dict) else raw
+    ledger = project_root / "output" / "streaming" / "imported_browser_ids.txt"
+    ledger.parent.mkdir(parents=True, exist_ok=True)
+    done = set(ledger.read_text(encoding="utf-8").split()) if ledger.exists() else set()
+    sent = 0
+    for e in entries:
+        eid = str(e.get("event_id") or "")
+        if not eid or eid in done or not e.get("market"):
+            continue
+        local_time = f"{e.get('source_date', '')} {e.get('time', '')}".strip()
+        ev = publish_auction_event(
+            market=e["market"],
+            variety=e.get("variety") or "Chaunsa",
+            grade=e.get("grade") or "FQP_MODAL",
+            quantity_kg=float(e.get("quantity_kg") or 1.0),
+            rate_per_kg=float(e["price_per_kg"]),
+            min_rate_kg=e.get("min_price_per_kg"),
+            max_rate_kg=e.get("max_price_per_kg"),
+            event_id=eid,
+            local_time=local_time if len(local_time) >= 19 else None,
+            source="Vercel_Page_Entry_Import",
+        )
+        with ledger.open("a", encoding="utf-8") as fh:
+            fh.write(eid + "\n")
+        done.add(eid)
+        sent += 1
+        print(f"[KAFKA <- Vercel entry] {ev['event_id']} | {ev['local_time_pkt']} | {ev['market']} | "
+              f"{ev['variety']} | Rs {ev['price_per_kg']:.2f}/kg | partition={ev['kafka_partition']} offset={ev['kafka_offset']}")
+    print(f"Imported {sent} new entr{'y' if sent == 1 else 'ies'} to '{TOPIC_OFFICIAL}' "
+          f"({len(entries) - sent} skipped: already imported or empty).")
+    return sent
+
+
 def main():
     project_root = _project_root()
     parser = argparse.ArgumentParser()
-    parser.add_argument("--mode", choices=["replay", "manual", "amis_live"], default="replay")
+    parser.add_argument("--mode", choices=["replay", "manual", "amis_live", "import_json"], default="replay")
+    parser.add_argument("--file", default="", help="import_json: JSON file downloaded from the Vercel page")
     parser.add_argument("--csv", default=str(project_root / "data" / "processed" / "mango_cleaned.csv"))
     parser.add_argument("--limit", type=int, default=200)
     parser.add_argument("--interval", type=float, default=0.05)
@@ -270,16 +425,36 @@ def main():
     parser.add_argument("--poll-interval", type=int, default=3600)
     parser.add_argument("--market", default="")
     parser.add_argument("--variety", default="Chaunsa")
-    parser.add_argument("--grade", default="Grade A")
+    parser.add_argument("--grade", default="Grade A (Broker Peak)")
     parser.add_argument("--qty", type=float, default=400.0)
+    parser.add_argument("--rate", type=float, default=None, help="Direct rate in PKR/kg (e.g. 330)")
     parser.add_argument("--sold-pkr", type=float, default=96000.0)
+    parser.add_argument("--broker", default="Authorized_Mandi_Broker")
     args = parser.parse_args()
 
     if args.mode == "replay":
         run_replay(Path(args.csv), args.limit, args.interval, args.intraday_ticks, args.market)
     elif args.mode == "manual":
-        ev = publish_auction_event(args.market or "Multan", args.variety, args.grade, args.qty, args.sold_pkr)
-        print(f"Published manual auction event to '{TOPIC_OFFICIAL}':", json.dumps(ev, indent=2))
+        ev = publish_auction_event(
+            market=args.market or "Multan",
+            variety=args.variety,
+            grade=args.grade,
+            quantity_kg=args.qty,
+            sold_price_pkr=args.sold_pkr,
+            rate_per_kg=args.rate,
+            broker_tag=args.broker,
+        )
+        print("=================================================================")
+        print(f"[KAFKA PRODUCER -> '{TOPIC_OFFICIAL}'] LIVE EVENT PUBLISHED")
+        print(f"  Event ID   : {ev['event_id']}")
+        print(f"  Timestamp  : {ev['local_time_pkt']}")
+        print(f"  Mandi      : {ev['market']} ({ev['variety']} | {ev['grade']})")
+        print(f"  Rate       : Rs {ev['price_per_kg']:.2f}/kg (Lot: {ev['quantity_kg']} kg = Rs {ev['sold_price_pkr']:,.2f})")
+        print(f"  Kafka Meta : topic={ev['kafka_topic']} | partition={ev['kafka_partition']} | offset={ev['kafka_offset']}")
+        print("=================================================================")
+        print(json.dumps(ev, indent=2))
+    elif args.mode == "import_json":
+        import_browser_entries(Path(args.file), project_root)
     else:
         while True:
             poll_amis_official()

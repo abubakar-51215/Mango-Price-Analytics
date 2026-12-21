@@ -597,12 +597,12 @@ en:{
  foot:"Source: {src}. Prices in Rs per kg (AMIS rate per 100 kg ÷ 100). Missing arrival quantity is shown as “not reported”, never 0. CS-323 / CS323L Big Data Analytics, Air University Multan.",
  chart_sr:"Chart. {c}", none:"–", ago_label:"{a} to {b}",
  au_portal_lbl:"Official AMIS portal: checked", au_kafka_lbl:"Kafka replay: {n} persisted events ({o} × 3 quote states)",
- au_subnote:"Adds a separate Manual Observed Auction trace. Historical AMIS data is unchanged.",
+ au_subnote:"Your entry is added to the live line AND pooled into prices, top mandis, timelines and heatmaps (any month, Jan–Dec). Stored on this device only.",
  au_title:"Add live auction entry", au_sub:"Manual observed auction: type a price you saw at the mandi.", au_mandi:"Mandi", au_variety:"Variety", au_rate:"Rate (PKR/kg)", au_grade:"Quality grade", au_weight:"Lot weight (kg)", au_optional:"optional",
- au_publish:"Publish auction entry", au_ok:"Added: {m} · {v} at Rs {p}/kg ({time}). It is shown as a separate Manual auction line. Historical AMIS data is unchanged.",
+ au_publish:"Publish auction entry", au_ok:"Added: {m} · {v} at Rs {p}/kg ({time}). Live chart, KPIs, top mandis, timeline and heatmaps are updated.",
  au_err_rate:"Please type a rate between Rs 20 and Rs 2,000 per kg.", au_err_weight:"Lot weight must be between 10 and 20,000 kg, or leave it empty.",
  au_hint:"Saved on this phone or computer only. This page has no server, so it does not send the entry to Kafka. To publish to Kafka (amis-official-updates), use the Streamlit app: streamlit run dashboard/app.py",
- au_mine:"Your entries ({n})", au_clear:"Remove my entries", au_lot:"Lot {w} kg · total Rs {t}", au_saved_local:"Saved on this device",
+ au_mine:"Your entries ({n})", au_clear:"Remove my entries", au_export:"Download entries for Kafka", au_export_hint:"To save these in the real backend (Kafka, HDFS, MongoDB), download the file and run in Ubuntu: bash code/15b_show_kafka_live_flow.sh 10 /mnt/c/Users/<you>/Downloads/mango_vercel_entries.json", au_lot:"Lot {w} kg · total Rs {t}", au_saved_local:"Saved on this device",
  g_exportA:"Grade A (Export)", g_A:"Grade A", g_B:"Grade B", g_std:"Standard Lot",
  k_top:"Top mandi", k_cheap:"Cheapest mandi", k_change:"Monthly change", k_change_sub:"{a} vs {b}", k_tap_filter:"Tap to filter by this mandi", higher:"higher", lower:"lower", same:"no change",
  t_acts:"The season, in four acts", s_acts:"Average price, records and mandis in each harvest phase (all data).",
@@ -682,7 +682,7 @@ ur:{
  au_publish:"بولی شائع کریں", au_ok:"درج ہو گئی: {m} · {v}، {p} روپے فی کلو ({time})۔ یہ دستی بولی کی الگ لکیر پر دکھائی گئی ہے۔ AMIS کا پرانا ریکارڈ نہیں بدلا۔",
  au_err_rate:"براہ کرم 20 سے 2,000 روپے فی کلو کے درمیان قیمت لکھیں۔", au_err_weight:"لاٹ کا وزن 10 سے 20,000 کلو کے درمیان ہو، یا خالی چھوڑ دیں۔",
  au_hint:"یہ صرف اسی فون یا کمپیوٹر پر محفوظ ہوتی ہے۔ اس صفحے کا کوئی سرور نہیں، اس لیے یہ Kafka کو نہیں بھیجی جاتی۔ Kafka (amis-official-updates) پر شائع کرنے کے لیے Streamlit ایپ استعمال کریں: streamlit run dashboard/app.py",
- au_mine:"آپ کی درج کردہ بولیاں ({n})", au_clear:"اپنی بولیاں ہٹائیں", au_lot:"لاٹ {w} کلو · کل {t} روپے", au_saved_local:"اسی ڈیوائس پر محفوظ",
+ au_mine:"آپ کی درج کردہ بولیاں ({n})", au_clear:"اپنی بولیاں ہٹائیں", au_export:"Kafka کے لیے فائل ڈاؤن لوڈ کریں", au_export_hint:"اصل بیک اینڈ (Kafka، HDFS، MongoDB) میں محفوظ کرنے کے لیے فائل ڈاؤن لوڈ کریں اور Ubuntu میں چلائیں: bash code/15b_show_kafka_live_flow.sh 10 /mnt/c/Users/<you>/Downloads/mango_vercel_entries.json", au_lot:"لاٹ {w} کلو · کل {t} روپے", au_saved_local:"اسی ڈیوائس پر محفوظ",
  g_exportA:"گریڈ A (ایکسپورٹ)", g_A:"گریڈ A", g_B:"گریڈ B", g_std:"عام لاٹ",
  k_top:"سب سے مہنگی منڈی", k_cheap:"سب سے سستی منڈی", k_change:"ماہانہ تبدیلی", k_change_sub:"{a} بمقابلہ {b}", k_tap_filter:"اس منڈی کا فلٹر لگانے کے لیے ٹیپ کریں", higher:"زیادہ", lower:"کم", same:"کوئی تبدیلی نہیں",
  t_acts:"موسم کے چار حصے", s_acts:"فصل کے ہر حصے میں اوسط قیمت، ریکارڈ اور منڈیاں (تمام ڈیٹا)۔",
@@ -709,7 +709,7 @@ const COMMODITY_TO_VARIETY = {"Mango(Chounsa)":"Chaunsa","Mango(Sindhri)":"Sindh
 /* ======================= STATE ======================= */
 const VARIETIES = ["Chaunsa","Sindhri","Anwar Ratol","Dusehri","Mango Desi","Malda","Saharni"];
 const YEARS = [2020,2021,2022,2023,2024,2025,2026];
-const MONTHS = [4,5,6,7,8,9,10];
+const MONTHS = [1,2,3,4,5,6,7,8,9,10,11,12];
 const VIEWS = ["live","prices","smart","data"];
 const DEF = {view:"live",lang:"en",theme:"day",mandi:"ALL",variety:"ALL",year:"ALL",month:"ALL",minobs:30,topn:12,mode:"combined"};
 let S = Object.assign({}, DEF);
@@ -904,11 +904,48 @@ let LOTS=[]; function buildLots(){ LOTS=(()=>{ // group live_events into lots (o
   return [...map.values()].map(L=>{ const f=L.events.find(e=>e.grade==="FQP_MODAL"); const any=L.events[0];
     L.fqp=f?f.price_per_kg:null; L.min=any.min_price_per_kg; L.max=any.max_price_per_kg; L.price = L.fqp!=null?L.fqp:any.price_per_kg; return L; });
 })(); }
+
+/* ===== LIVE MERGE (year-round): manual/broker entries are pooled into every analytical table of D ===== */
+let BASE_D=null;
+function applyManual(){
+  if(!D._merged) BASE_D=D;
+  const n=JSON.parse(JSON.stringify(BASE_D)); n._merged=true;
+  const r2=x=>Math.round(x*100)/100;
+  if(MANUAL.length){
+    const seasonOf=mo=>mo<=5&&mo>=4?"Early Harvest (Apr-May)":mo<=7&&mo>=6?"Peak Harvest (Jun-Jul)":mo<=9&&mo>=8?"Mid-Late Harvest (Aug-Sep)":"Off-Season / Late (Oct-Mar)";
+    const rows=MANUAL.map(m=>{ const d=String(m.source_date); return {mk:m.market,v:m.variety,px:+m.price_per_kg,date:d,y:+d.slice(0,4),mo:+d.slice(5,7)}; });
+    const group=(keyFn)=>{ const g=new Map(); rows.forEach(r=>{ const k=keyFn(r); if(!g.has(k)) g.set(k,[]); g.get(k).push(r); }); return g; };
+    const pool=(r,vals,full)=>{
+      const n1=r.observations||0,m1=r.avg_fqp_kg||0,s1=r.std_fqp_kg||0,n2=vals.length,m2=vals.reduce((a,b)=>a+b,0)/n2,nt=n1+n2;
+      const mean=(n1*m1+n2*m2)/nt;
+      if(full){ const ss1=n1>1?s1*s1*(n1-1):0, ss2=vals.reduce((a,x)=>a+(x-m2)*(x-m2),0), ssb=n1?n1*n2/nt*(m1-m2)*(m1-m2):0;
+        const sd=nt>1?Math.sqrt((ss1+ss2+ssb)/(nt-1)):0; r.std_fqp_kg=r2(sd); r.cv_pct=mean>0?r2(sd/mean*100):0;
+        r.min_kg=Math.min(r.min_kg==null?Infinity:r.min_kg,...vals); r.max_kg=Math.max(r.max_kg==null?-Infinity:r.max_kg,...vals); }
+      r.observations=nt; r.avg_fqp_kg=r2(mean); r.live_count=(r.live_count||0)+n2;
+    };
+    const up=(arr,keyFn,g,mk,full)=>{ g.forEach((rs,k)=>{ let r=arr.find(x=>keyFn(x)===k); if(!r){ r=mk(rs[0]); arr.push(r); } pool(r,rs.map(x=>x.px),full); }); };
+    up(n.market_summary,x=>x.market,group(r=>r.mk),r=>({market:r.mk,district:r.mk,observations:0,varieties:1,avg_fqp_kg:0,std_fqp_kg:0,min_kg:r.px,max_kg:r.px,avg_spread_kg:0,avg_spread_pct:0,cv_pct:0}),true);
+    up(n.variety_summary,x=>x.mango_variety,group(r=>r.v),r=>({mango_variety:r.v,observations:0,markets:1,avg_fqp_kg:0,median_fqp_kg:r.px,std_fqp_kg:0,min_kg:r.px,max_kg:r.px,avg_spread_pct:0}),true);
+    up(n.market_variety_matrix,x=>x.market+"|"+x.mango_variety,group(r=>r.mk+"|"+r.v),r=>({market:r.mk,mango_variety:r.v,observations:0,avg_fqp_kg:0,std_fqp_kg:0,avg_spread_pct:0,min_kg:r.px,max_kg:r.px,cv_pct:0}),true);
+    up(n.monthly_variety,x=>x.year+"|"+x.month+"|"+x.mango_variety,group(r=>r.y+"|"+r.mo+"|"+r.v),r=>({year:r.y,month:r.mo,year_month:r.date.slice(0,7),mango_variety:r.v,observations:0,avg_fqp_kg:0}),false);
+    up(n.daily_variety,x=>x.date+"|"+x.mango_variety,group(r=>r.date+"|"+r.v),r=>({date:r.date,year:r.y,mango_variety:r.v,observations:0,markets:1,avg_fqp_kg:0,min_kg:r.px,max_kg:r.px}),true);
+    up(n.season_summary,x=>x.season,group(r=>seasonOf(r.mo)),r=>({season:seasonOf(r.mo),observations:0,avg_fqp_kg:0,markets:1}),false);
+    up(n.month_variety_heatmap,x=>x.mango_variety+"|"+x.month,group(r=>r.v+"|"+r.mo),r=>({mango_variety:r.v,month:r.mo,avg_fqp_kg:0,observations:0}),false);
+    up(n.mandi_month_heatmap,x=>x.market+"|"+x.month,group(r=>r.mk+"|"+r.mo),r=>({market:r.mk,month:r.mo,avg_fqp_kg:0,observations:0}),false);
+    n.market_summary.sort((a,b)=>b.avg_fqp_kg-a.avg_fqp_kg);
+    n.variety_summary.sort((a,b)=>b.avg_fqp_kg-a.avg_fqp_kg);
+    n.monthly_variety.sort((a,b)=>a.year-b.year||a.month-b.month||String(a.mango_variety).localeCompare(b.mango_variety));
+    n.daily_variety.sort((a,b)=>String(a.date).localeCompare(b.date)||String(a.mango_variety).localeCompare(b.mango_variety));
+    n._live_n=MANUAL.length;
+  }
+  D=n; if(typeof TROWS!=="undefined") TROWS=null;
+}
+
 /* manual observed auctions typed on this device (no server: never sent to Kafka) */
 const MAN_KEY="mangoMandiPro.manualAuctions.v1";
 let MANUAL=[];
 function loadManual(){ try{ const a=JSON.parse(localStorage.getItem(MAN_KEY)||"[]"); MANUAL=Array.isArray(a)?a.filter(x=>x&&x.market&&x.variety&&isFinite(x.price_per_kg)):[]; }catch(e){ MANUAL=[]; } }
-function saveManual(){ try{ localStorage.setItem(MAN_KEY,JSON.stringify(MANUAL.slice(-200))); }catch(e){} }
+function saveManual(){ try{ localStorage.setItem(MAN_KEY,JSON.stringify(MANUAL.slice(-200))); }catch(e){} try{ applyManual(); }catch(e){ console.error(e); } }
 function manualLots(){ return MANUAL.map(m=>({id:m.event_id,events:[m],market:m.market,variety:m.variety,source_mode:"MANUAL_OBSERVED_AUCTION",source_date:m.source_date,ts:m.stream_timestamp,fqp:m.price_per_kg,min:m.price_per_kg,max:m.price_per_kg,price:m.price_per_kg,manual:m})); }
 const WIN=24; let tick=WIN; let playing=!reduceMotion; let timer=null;
 function feedLots(){
@@ -1022,12 +1059,17 @@ function renderAuction(){
    '<button type="submit" class="publish">'+esc(t("au_publish"))+'</button>'+
    '</div></form><p class="au-subnote">'+esc(t("au_subnote"))+'</p>'+
    '<p class="au-msg '+(auMsg?auMsg.cls:"")+'" id="auMsg" role="status" aria-live="polite">'+(auMsg?esc(auMsg.text):"")+'</p></div>'+
-   (MANUAL.length?'<div class="au-foot"><span>'+esc(t("au_mine",{n:MANUAL.length}))+' · '+esc(t("au_saved_local"))+'</span><button type="button" class="au-clear-btn" id="auClear">'+esc(t("au_clear"))+'</button></div>':"");
+   (MANUAL.length?'<div class="au-foot"><span>'+esc(t("au_mine",{n:MANUAL.length}))+' · '+esc(t("au_saved_local"))+'</span><span><button type="button" class="au-clear-btn" id="auExport">'+esc(t("au_export"))+'</button> <button type="button" class="au-clear-btn" id="auClear">'+esc(t("au_clear"))+'</button></span></div><p class="au-subnote">'+esc(t("au_export_hint"))+'</p>':"");
   const keep=()=>{ auForm={market:$("auMkt").value,variety:$("auVar").value,rate:$("auPx").value}; };
   ["auMkt","auVar","auPx"].forEach(id=>$(id).addEventListener("change",keep));
   $("auPx").addEventListener("input",()=>{ $("auPx").removeAttribute("aria-invalid"); if(auMsg&&auMsg.cls==="err"){ auMsg=null; $("auMsg").textContent=""; $("auMsg").className="au-msg"; } });
   $("auForm").addEventListener("submit",e=>{ e.preventDefault(); keep(); publishAuction(); });
-  const cl=$("auClear"); if(cl) cl.addEventListener("click",()=>{ MANUAL=[]; saveManual(); auMsg=null; renderLive(); });
+  const cl=$("auClear"); if(cl) cl.addEventListener("click",()=>{ MANUAL=[]; saveManual(); auMsg=null; renderAll(); });
+  const ex=$("auExport"); if(ex) ex.addEventListener("click",()=>{
+    const blob=new Blob([JSON.stringify({exported_at:new Date().toISOString(),topic:"amis-official-updates",entries:MANUAL},null,2)],{type:"application/json"});
+    const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="mango_vercel_entries.json";
+    document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },500);
+  });
 }
 function publishAuction(){
   const px=parseFloat(auForm.rate);
@@ -1045,7 +1087,7 @@ function publishAuction(){
     min_price_per_kg:rate,max_price_per_kg:rate,price_per_kg:rate,quantity_kg:null,sold_price_pkr:null,unit:"PKR/kg"};
   MANUAL.push(ev); saveManual();
   auMsg={cls:"ok",text:t("au_ok",{m:ev.market,v:nm(ev.variety),p:fmt1(rate),time:time})};
-  renderLive();
+  renderAll();
   const b=document.querySelector("#auForm .publish"); if(b) b.focus();
 }
 function mergedLatestRates(){
@@ -1311,7 +1353,7 @@ function heatmap(el,rowsL,colsL,cell,o){
 function heatLegend(){ const c=C(); const st=c.heat.map((h,i)=>'<stop offset="'+(i/(c.heat.length-1))+'" stop-color="'+h+'"/>').join(""); return '<span><svg viewBox="0 0 60 12" style="width:60px;height:12px" aria-hidden="true"><defs><linearGradient id="hlg"'+(isRTL()?' x1="1" x2="0"':'')+'>'+st+'</linearGradient></defs><rect width="60" height="12" rx="3" fill="url(#hlg)" stroke="'+c.line+'"/></svg>'+esc(t("lowest")+" → "+t("highest"))+'</span>'; }
 function chartVarHeat(){
   const P=cardShell("c-varheat","cal",t("t_varheat"),t("s_varheat")); naNote(P,["mandi"]);
-  const months=[5,6,7,8,9,10].filter(m=>S.month==="ALL"||String(m)===S.month);
+  const months=[1,2,3,4,5,6,7,8,9,10,11,12].filter(m=>S.month==="ALL"||String(m)===S.month);
   let src;
   if(S.year!=="ALL"){ const b=new Map(); D.monthly_variety.filter(r=>String(r.year)===S.year).forEach(r=>{ b.set(r.mango_variety+"|"+r.month,{v:r.avg_fqp_kg,n:r.observations}); }); src=b; }
   else { src=new Map(D.month_variety_heatmap.map(r=>[r.mango_variety+"|"+r.month,{v:r.avg_fqp_kg,n:r.observations}])); }
@@ -1542,7 +1584,7 @@ function boot(){
   Object.assign(S, DEF, hasFilters?{lang:ls.lang,theme:ls.theme}:ls, sanitize(hs));
   Object.keys(S).forEach(k=>{ if(S[k]===undefined) S[k]=DEF[k]; });
   if(!readHash().lang && !lsGet().lang){ try{ if((navigator.language||"").toLowerCase().startsWith("ur")) S.lang="ur"; }catch(e){} }
-  buildLots(); loadManual(); saveState(); renderAll(); startTimer();
+  buildLots(); loadManual(); applyManual(); saveState(); renderAll(); startTimer();
 }
 /* optional: load the same JSON from the server when asked (?data=dashboard_data.json) */
 (function(){

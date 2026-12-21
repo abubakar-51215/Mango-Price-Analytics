@@ -116,7 +116,7 @@ def main():
         .index.tolist()
     )
     mandi_month_heat = (
-        df[df["market"].isin(top10_mkts_heat) & df["month"].between(5, 10)]
+        df[df["market"].isin(top10_mkts_heat)]
         .groupby(["market", "month"], as_index=False)
         .agg(avg_fqp_kg=("fqp_per_kg", "mean"), observations=("fqp_per_kg", "count"))
         .sort_values(["market", "month"])
