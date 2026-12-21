@@ -17,7 +17,7 @@ IMPORT_FILE="${2:-}"
 TOPIC="amis-official-updates"
 
 echo "================================================================="
-echo " 0. MAKING SURE HDFS, MONGODB, KAFKA AND SPARK CONSUMER ARE ON"
+echo " 0. MAKING SURE HDFS, MONGODB, KAFKA, SPARK CONSUMER AND LIVE API ARE ON"
 echo "================================================================="
 # Without these, new entries stay stuck and only the old ones show.
 bash "$SCRIPT_DIR/15_start_live_system.sh" --services-only 2>&1 | grep -E "already running|Launched|ONLINE" || true

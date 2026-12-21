@@ -597,11 +597,11 @@ en:{
  foot:"Source: {src}. Prices in Rs per kg (AMIS rate per 100 kg ÷ 100). Missing arrival quantity is shown as “not reported”, never 0. CS-323 / CS323L Big Data Analytics, Air University Multan.",
  chart_sr:"Chart. {c}", none:"–", ago_label:"{a} to {b}",
  au_portal_lbl:"Official AMIS portal: checked", au_kafka_lbl:"Kafka replay: {n} persisted events ({o} × 3 quote states)",
- au_subnote:"Your entry is added to the live line AND pooled into prices, top mandis, timelines and heatmaps (any month, Jan–Dec). Stored on this device only.",
+ au_subnote:"Your entry is added to the live line AND pooled into prices, top mandis, timelines and heatmaps (any month, Jan–Dec). Also sent to Kafka, HDFS and MongoDB when the laptop backend is on.",
  au_title:"Add live auction entry", au_sub:"Manual observed auction: type a price you saw at the mandi.", au_mandi:"Mandi", au_variety:"Variety", au_rate:"Rate (PKR/kg)", au_grade:"Quality grade", au_weight:"Lot weight (kg)", au_optional:"optional",
  au_publish:"Publish auction entry", au_ok:"Added: {m} · {v} at Rs {p}/kg ({time}). Live chart, KPIs, top mandis, timeline and heatmaps are updated.",
  au_err_rate:"Please type a rate between Rs 20 and Rs 2,000 per kg.", au_err_weight:"Lot weight must be between 10 and 20,000 kg, or leave it empty.",
- au_hint:"Saved on this phone or computer only. This page has no server, so it does not send the entry to Kafka. To publish to Kafka (amis-official-updates), use the Streamlit app: streamlit run dashboard/app.py",
+ au_hint:"On the project laptop, each entry is also sent to the real backend: Live API (localhost:8502) -> Kafka amis-official-updates -> Spark -> HDFS + MongoDB. Start it once with: bash code/15_start_live_system.sh", au_be_ok:"Saved in backend: Kafka amis-official-updates, partition {p}, offset {o}. Spark writes it to HDFS and MongoDB in about 2 seconds.", au_be_dup:"Already in backend (Kafka partition {p}, offset {o}).", au_be_off:"Backend not reachable, so the entry is kept on this device for now. On the laptop run: bash code/15_start_live_system.sh. Waiting entries are sent automatically when it is on.", au_be_on:"Backend connected: entries go to Kafka, HDFS and MongoDB.", au_be_down:"Backend offline: entries are kept here and sent when it is on.", au_be_pending:"{n} waiting to be sent", au_be_synced:"{n} waiting entries sent to backend.",
  au_mine:"Your entries ({n})", au_clear:"Remove my entries", au_export:"Download entries for Kafka", au_export_hint:"To save these in the real backend (Kafka, HDFS, MongoDB), download the file and run in Ubuntu: bash code/15b_show_kafka_live_flow.sh 10 /mnt/c/Users/<you>/Downloads/mango_vercel_entries.json", au_lot:"Lot {w} kg · total Rs {t}", au_saved_local:"Saved on this device",
  g_exportA:"Grade A (Export)", g_A:"Grade A", g_B:"Grade B", g_std:"Standard Lot",
  k_top:"Top mandi", k_cheap:"Cheapest mandi", k_change:"Monthly change", k_change_sub:"{a} vs {b}", k_tap_filter:"Tap to filter by this mandi", higher:"higher", lower:"lower", same:"no change",
@@ -946,6 +946,28 @@ const MAN_KEY="mangoMandiPro.manualAuctions.v1";
 let MANUAL=[];
 function loadManual(){ try{ const a=JSON.parse(localStorage.getItem(MAN_KEY)||"[]"); MANUAL=Array.isArray(a)?a.filter(x=>x&&x.market&&x.variety&&isFinite(x.price_per_kg)):[]; }catch(e){ MANUAL=[]; } }
 function saveManual(){ try{ localStorage.setItem(MAN_KEY,JSON.stringify(MANUAL.slice(-200))); }catch(e){} try{ applyManual(); }catch(e){ console.error(e); } }
+const BE_API="http://localhost:8502"; const BE={online:null,busy:false};
+function pendingCount(){ return MANUAL.filter(m=>!m.backend).length; }
+async function beFetch(path,opt){ const c=new AbortController(); const tm=setTimeout(()=>c.abort(),4000);
+  try{ const r=await fetch(BE_API+path,Object.assign({signal:c.signal,mode:"cors"},opt||{})); return await r.json(); } finally{ clearTimeout(tm); } }
+async function sendToBackend(ev){
+  try{
+    const j=await beFetch("/api/publish",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(ev)});
+    if(!j||!j.ok) throw new Error(j&&j.error||"failed");
+    const e=j.event||{}; ev.backend={partition:e.kafka_partition,offset:e.kafka_offset,local_time_pkt:e.local_time_pkt,at:new Date().toISOString()};
+    BE.online=true; try{ localStorage.setItem(MAN_KEY,JSON.stringify(MANUAL.slice(-200))); }catch(_){}
+    return {ok:true,dup:!!e.duplicate,p:e.kafka_partition,o:e.kafka_offset};
+  }catch(err){ BE.online=false; return {ok:false}; }
+}
+async function syncPending(){
+  if(BE.busy) return; BE.busy=true;
+  try{
+    let h=null; try{ h=await beFetch("/api/health"); }catch(_){}
+    BE.online=!!(h&&h.ok&&h.kafka);
+    if(BE.online){ let n=0; for(const m of MANUAL.filter(x=>!x.backend)){ const r=await sendToBackend(m); if(!r.ok) break; n++; }
+      if(n){ auMsg={cls:"ok",text:t("au_be_synced",{n:n})}; } }
+  } finally{ BE.busy=false; try{ renderAuction(); }catch(_){} }
+}
 function manualLots(){ return MANUAL.map(m=>({id:m.event_id,events:[m],market:m.market,variety:m.variety,source_mode:"MANUAL_OBSERVED_AUCTION",source_date:m.source_date,ts:m.stream_timestamp,fqp:m.price_per_kg,min:m.price_per_kg,max:m.price_per_kg,price:m.price_per_kg,manual:m})); }
 const WIN=24; let tick=WIN; let playing=!reduceMotion; let timer=null;
 function feedLots(){
@@ -1058,6 +1080,7 @@ function renderAuction(){
    '<div class="afld"><label for="auPx">'+esc(t("au_rate"))+'</label><input id="auPx" name="rate" type="number" inputmode="decimal" min="20" max="2000" step="0.5" value="'+esc(auForm.rate)+'" required></div>'+
    '<button type="submit" class="publish">'+esc(t("au_publish"))+'</button>'+
    '</div></form><p class="au-subnote">'+esc(t("au_subnote"))+'</p>'+
+   '<p class="au-subnote" id="auBackend"><b>'+esc(BE.online===true?t("au_be_on"):BE.online===false?t("au_be_down"):"…")+'</b>'+(pendingCount()?' · '+esc(t("au_be_pending",{n:pendingCount()})):"")+'</p>'+
    '<p class="au-msg '+(auMsg?auMsg.cls:"")+'" id="auMsg" role="status" aria-live="polite">'+(auMsg?esc(auMsg.text):"")+'</p></div>'+
    (MANUAL.length?'<div class="au-foot"><span>'+esc(t("au_mine",{n:MANUAL.length}))+' · '+esc(t("au_saved_local"))+'</span><span><button type="button" class="au-clear-btn" id="auExport">'+esc(t("au_export"))+'</button> <button type="button" class="au-clear-btn" id="auClear">'+esc(t("au_clear"))+'</button></span></div><p class="au-subnote">'+esc(t("au_export_hint"))+'</p>':"");
   const keep=()=>{ auForm={market:$("auMkt").value,variety:$("auVar").value,rate:$("auPx").value}; };
@@ -1086,8 +1109,13 @@ function publishAuction(){
     stream_timestamp:now.toISOString().replace(/\.\d+Z$/,"Z"),province:"Punjab",market:auForm.market,commodity:"Mango",variety:auForm.variety,grade:"FQP_MODAL",kafka_topic:"amis-official-updates",
     min_price_per_kg:rate,max_price_per_kg:rate,price_per_kg:rate,quantity_kg:null,sold_price_pkr:null,unit:"PKR/kg"};
   MANUAL.push(ev); saveManual();
-  auMsg={cls:"ok",text:t("au_ok",{m:ev.market,v:nm(ev.variety),p:fmt1(rate),time:time})};
+  const okText=t("au_ok",{m:ev.market,v:nm(ev.variety),p:fmt1(rate),time:time});
+  auMsg={cls:"ok",text:okText};
   renderAll();
+  sendToBackend(ev).then(r=>{
+    auMsg={cls:r.ok?"ok":"err",text:okText+" "+(r.ok?t(r.dup?"au_be_dup":"au_be_ok",{p:r.p,o:r.o}):t("au_be_off"))};
+    renderAuction();
+  });
   const b=document.querySelector("#auForm .publish"); if(b) b.focus();
 }
 function mergedLatestRates(){
@@ -1585,6 +1613,7 @@ function boot(){
   Object.keys(S).forEach(k=>{ if(S[k]===undefined) S[k]=DEF[k]; });
   if(!readHash().lang && !lsGet().lang){ try{ if((navigator.language||"").toLowerCase().startsWith("ur")) S.lang="ur"; }catch(e){} }
   buildLots(); loadManual(); applyManual(); saveState(); renderAll(); startTimer();
+  syncPending(); setInterval(syncPending,30000);
 }
 /* optional: load the same JSON from the server when asked (?data=dashboard_data.json) */
 (function(){

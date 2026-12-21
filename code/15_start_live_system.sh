@@ -52,8 +52,16 @@ fi
 
 cp "$SCRIPT_DIR/12_streamlit_dashboard.py" "$PROJECT_ROOT/dashboard/app.py"
 
+# Live Broker API: lets the Vercel page (opened on this laptop) send entries straight to Kafka.
+if pgrep -f "16_live_api.py" >/dev/null 2>&1; then
+    echo " -> Live Broker API (Vercel page -> Kafka) is already running on http://localhost:8502"
+else
+    nohup python3 "$SCRIPT_DIR/16_live_api.py" >> "$PROJECT_ROOT/logs/16_live_api.log" 2>&1 &
+    echo " -> Launched Live Broker API (Vercel page -> Kafka) on http://localhost:8502 (PID: $!)"
+fi
+
 if [ "$SERVICES_ONLY" -eq 1 ]; then
-    echo "All background streaming services (HDFS, MongoDB, Kafka, Spark Consumer) are ONLINE!"
+    echo "All background streaming services (HDFS, MongoDB, Kafka, Spark Consumer, Live API) are ONLINE!"
     exit 0
 fi
 
