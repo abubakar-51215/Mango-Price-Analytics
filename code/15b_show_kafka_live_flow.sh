@@ -4,15 +4,16 @@
 # Spark consumer heartbeat, HDFS Parquet files and MongoDB (all mandis, not only Multan / Ahmadpur).
 #
 # Usage:
-#   bash code/15b_show_kafka_live_flow.sh            # latest 10 updates
-#   bash code/15b_show_kafka_live_flow.sh 25         # latest 25 updates
-#   bash code/15b_show_kafka_live_flow.sh 10 entries.json   # first import entries downloaded from the Vercel page
+#   bash code/15b_show_kafka_live_flow.sh            # ALL live updates, newest first
+#   bash code/15b_show_kafka_live_flow.sh 10         # only the latest 10
+#   bash code/15b_show_kafka_live_flow.sh all entries.json   # first import entries downloaded from the Vercel page
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 cd "$PROJECT_ROOT"
 source "$SCRIPT_DIR/env.sh"
 
-N="${1:-10}"
+N="${1:-all}"
+case "$N" in ''|*[!0-9]*) N=1000000; LABEL="ALL" ;; *) LABEL="LATEST $N" ;; esac
 IMPORT_FILE="${2:-}"
 TOPIC="amis-official-updates"
 
@@ -44,7 +45,7 @@ echo "End offsets (partition:next offset). Total messages ever sent grows with e
 
 echo ""
 echo "================================================================="
-echo " 2. LATEST $N RAW KAFKA MESSAGES IN '$TOPIC' (newest first)"
+echo " 2. $LABEL RAW KAFKA MESSAGES IN '$TOPIC' (newest first)"
 echo "================================================================="
 python3 - "$N" "$TOPIC" <<'PY'
 import json, sys
@@ -100,7 +101,7 @@ const last = db.live_price_events.find(q).sort({local_time_pkt:-1, stream_timest
 print('Total live broker updates saved in MongoDB: ' + total);
 if (last) print('LATEST UPDATE: ' + last.local_time_pkt + ' | ' + last.market + ' | ' + last.variety + ' | Rs ' + last.price_per_kg + '/kg | ' + last.event_id);
 
-print('\n--- Latest ' + N + ' live updates in db.live_price_events ---');
+print('\n--- $LABEL live updates in db.live_price_events (newest first) ---');
 db.live_price_events.find(q, {_id:0, local_time_pkt:1, event_id:1, market:1, variety:1, price_per_kg:1, kafka_partition:1, kafka_offset:1, spark_batch_id:1})
   .sort({local_time_pkt:-1, stream_timestamp:-1}).limit(N).forEach(d =>
     print('  ' + d.local_time_pkt + ' | ' + d.event_id + ' | ' + String(d.market).padEnd(14) + ' | ' + String(d.variety).padEnd(12) +

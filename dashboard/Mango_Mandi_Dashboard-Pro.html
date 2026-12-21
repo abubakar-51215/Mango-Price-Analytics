@@ -949,7 +949,7 @@ function saveManual(){ try{ localStorage.setItem(MAN_KEY,JSON.stringify(MANUAL.s
 const BE_API="http://localhost:8502"; const BE={online:null,busy:false};
 function pendingCount(){ return MANUAL.filter(m=>!m.backend).length; }
 async function beFetch(path,opt){ const c=new AbortController(); const tm=setTimeout(()=>c.abort(),4000);
-  try{ const r=await fetch(BE_API+path,Object.assign({signal:c.signal,mode:"cors"},opt||{})); return await r.json(); } finally{ clearTimeout(tm); } }
+  try{ const r=await fetch(BE_API+path,Object.assign({signal:c.signal,mode:"cors",targetAddressSpace:"loopback"},opt||{})); return await r.json(); } finally{ clearTimeout(tm); } }
 async function sendToBackend(ev){
   try{
     const j=await beFetch("/api/publish",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(ev)});
